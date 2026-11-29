@@ -1,0 +1,50 @@
+﻿---
+import Layout from '../layouts/BlogPost.astro';
+import GoldenSpiral from '../components/GoldenSpiral.astro';
+import MeteorShower from '../components/MeteorShower.astro';
+import TerminalQuote from '../components/TerminalQuote.astro';
+
+const nowText =
+	'Now: Interning at a research institute, working on firmware reverse engineering.';
+---
+
+<Layout
+	title="关于我 - 玄弦银竹"
+	description="玄弦银竹, 20岁是个大学生."
+	pubDate={new Date('Feb 11 2026')}
+	updatedDate={new Date('2026-11-29')}
+	metaMode="page"
+	heroImage="https://img.danarnoux.com/misc/about-image.webp"
+	profileImage="https://img.danarnoux.com/misc/DanArnoux.webp"
+>
+	<Fragment slot="background">
+		<GoldenSpiral />
+		<MeteorShower density={1.8} heightVh={60} />
+	</Fragment>
+	<div class="mx-auto max-w-3xl">
+		<p>
+			I am 玄弦银竹, from China. I am currently interning at a research institute,
+			where my work focuses on firmware reverse engineering. I care about practical engineering,
+			clear reasoning, and building systems that can be explained and reproduced.
+			This blog is my long-term notebook for experiments, tools, and technical decisions.
+		</p>
+
+		<div class="hero-enter hero-enter-delay-2 w-full max-w-sm justify-self-end md:self-start">
+			<TerminalQuote />
+		</div>
+
+		<h2>Contact(联系方式)</h2>
+		<p>
+			联系我最好的方式是通过本网站底部的contact按钮。你也可以通过通过GitHub和Bilibili找到我。
+		</p>
+	</div>
+</Layout>
+
+<script>
+	document.querySelectorAll('.contact-link').forEach(btn => {
+		btn.addEventListener('click', () => {
+			const event = new CustomEvent('open-contact-modal');
+			window.dispatchEvent(event);
+		});
+	});
+</script>
