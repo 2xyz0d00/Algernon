@@ -166,7 +166,7 @@ frontmatter schema 关键字段：`title`、`description`、`pubDate`（必填�
 
 ### 用户系统
 
-`Comment.astro`（调后端评论 API）、`LoginModal.astro`（GitHub/邮箱登录）、`SettingsModal.astro`（用户设置）、`ContactModal.astro`（联系表单，挂 Footer，监听全局 `open-contact-modal` 事件——About 页的 `contact-link` 按钮即通过该事件打开它）。
+`Comment.astro`（调后端评论 API）、`LoginModal.astro`（GitHub/邮箱登录）、`SettingsModal.astro`（用户设置）、`ContactModal.astro`（联系表单，挂 Footer，脚本里把 `openModal` 暴露为 `window.openContactModal`——Footer 的 `#contact-button` 直接调用该函数打开，不走自定义事件）。
 
 ### 装饰效果
 

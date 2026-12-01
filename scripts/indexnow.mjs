@@ -11,18 +11,20 @@
  * Required env vars (set in Cloudflare Pages):
  *   INDEXNOW_KEY    - Your IndexNow key
  *   INDEXNOW_HOST   - Your domain (optional, defaults to danarnoux.com)
+ * IndexNow 通知器：向 Bing 通知已更新的 URL，为 Cloudflare Pages 自动部署设计。用法：npm run indexnow:sitemap 通知 sitemap 中的全部 URL；npm run indexnow -- <url> 通知单个 URL。所需环境变量（在 Cloudflare Pages 中设置）：INDEXNOW_KEY 为你的 IndexNow 密钥；INDEXNOW_HOST 为你的域名（可选，默认 danarnoux.com）。
  */
 
 
-// IndexNow config from environment variables
+// IndexNow config from environment variables 从环境变量读取 IndexNow 配置
 const KEY = process.env.INDEXNOW_KEY;
 const HOST = process.env.INDEXNOW_HOST || 'danarnoux.com';
 
-// Bing IndexNow endpoint
+// Bing IndexNow endpoint Bing IndexNow 接口地址
 const BING_URL = 'https://www.bing.com/indexnow';
 
 /**
  * Get key from environment variable
+ * 从环境变量获取密钥
  */
 function getKey() {
 	if (!KEY) {
@@ -40,6 +42,7 @@ function getKey() {
 
 /**
  * Fetch URLs from sitemap - handles both sitemapindex and urlset formats
+ * 从 sitemap 抓取 URL，兼容 sitemapindex 与 urlset 两种格式
  */
 async function fetchUrlsFromSitemap(sitemapUrl) {
 	const urls = [];
@@ -53,9 +56,9 @@ async function fetchUrlsFromSitemap(sitemapUrl) {
 			}
 			const xml = await response.text();
 
-			// Check if it's a sitemapindex (contains <sitemapindex>)
+			// Check if it's a sitemapindex (contains <sitemapindex>) 判断是否为 sitemapindex（包含 <sitemapindex>）
 			if (xml.includes('<sitemapindex')) {
-				// It's an index file - recursively fetch each sitemap
+				// It's an index file - recursively fetch each sitemap 是索引文件，递归抓取其中的每个 sitemap
 				const sitemapMatches = xml.match(/<loc>([^<]+)<\/loc>/g);
 				if (sitemapMatches) {
 					for (const match of sitemapMatches) {
@@ -64,7 +67,7 @@ async function fetchUrlsFromSitemap(sitemapUrl) {
 					}
 				}
 			} else {
-				// It's a urlset - extract URLs
+				// It's a urlset - extract URLs 是 urlset，直接提取其中的 URL
 				const urlMatches = xml.match(/<loc>([^<]+)<\/loc>/g);
 				if (urlMatches) {
 					for (const match of urlMatches) {
@@ -84,6 +87,7 @@ async function fetchUrlsFromSitemap(sitemapUrl) {
 
 /**
  * Send IndexNow notification
+ * 发送 IndexNow 通知
  */
 async function notifyIndexNow(urls, key) {
 	const payload = {
@@ -120,9 +124,10 @@ async function notifyIndexNow(urls, key) {
 
 /**
  * Main
+ * 主流程
  */
 async function main() {
-	// Get key - from env or file
+	// Get key - from env or file 获取密钥（来自环境变量或文件）
 	const key = getKey();
 	const source = KEY ? 'environment' : 'file';
 	console.log(`✅ Key loaded from ${source}`);
@@ -139,14 +144,14 @@ async function main() {
 	let urls = [];
 
 	if (args[0] === 'sitemap') {
-		// Fetch from sitemap
+		// Fetch from sitemap 从 sitemap 获取
 		console.log('📥 Fetching URLs from sitemap...');
 		urls = await fetchUrlsFromSitemap(`https://danarnoux.com/sitemap.xml`);
 		console.log(`   Found ${urls.length} URLs`);
 	} else {
-		// Use provided URLs
+		// Use provided URLs 使用传入的 URL
 		urls = args.map((url) => {
-			// Ensure URL has protocol
+			// Ensure URL has protocol 确保 URL 带有协议头
 			return url.startsWith('http') ? url : `https://danarnoux.com${url.startsWith('/') ? '' : '/'}${url}`;
 		});
 	}

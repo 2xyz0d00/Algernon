@@ -16,6 +16,7 @@ export function getPostLang(post: CollectionEntry<'blog'>): string {
 
 /**
  * Generate RSS feed
+ * 生成 RSS 订阅源
  */
 export async function generateRssFeed({ posts, title, description, site, language }: RssFeedOptions) {
 	const BASE_URL = import.meta.env.BASE_URL || '/';
@@ -32,7 +33,7 @@ export async function generateRssFeed({ posts, title, description, site, languag
 				link: `${BASE_URL}blog/${post.id}/`,
 				categories: post.data.tags ?? [],
 				content: renderedHtml,
-				// Add language for RSS readers that support it
+				// Add language for RSS readers that support it 为支持多语言的 RSS 阅读器补上语言标记
 				...(postLang && { lang: postLang }),
 			};
 		})
@@ -49,6 +50,7 @@ export async function generateRssFeed({ posts, title, description, site, languag
 
 /**
  * Get all posts sorted by date (newest first)
+ * 获取全部文章并按日期排序（最新在前）
  */
 export async function getAllPosts(): Promise<CollectionEntry<'blog'>[]> {
 	const posts = await getCollection('blog');
@@ -63,6 +65,7 @@ export async function getAllPosts(): Promise<CollectionEntry<'blog'>[]> {
 
 /**
  * Filter posts by language
+ * 按语言筛选文章
  */
 export function filterPostsByLang(posts: CollectionEntry<'blog'>[], lang: string): CollectionEntry<'blog'>[] {
 	return posts.filter((post) => getPostLang(post) === lang);

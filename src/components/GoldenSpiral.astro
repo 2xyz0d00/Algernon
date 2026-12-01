@@ -9,6 +9,7 @@
  *         start frame — a mathematically seamless infinite zoom.
  * Geometry is computed here at build time; strokes use non-scaling widths so
  * the loop point is invisible. Decorative only: fixed, z-index -1, md+ only.
+ * 关于页的黄金分割背景动画。第一幕：金色细线依次画出黄金矩形分割、两条辅助对角线，再画出一条连续对数螺旋。第二幕：镜头朝螺旋极点无限推进——图层放大 φ² 同时旋转 180°，而图形恰在该变换下自相似，因此末帧与首帧完全重合，形成数学上无缝的无限缩放。几何在构建期算好；描边使用不随缩放变化的线宽，使循环接缝不可见。纯装饰：固定定位、z-index -1、仅在 md 及以上显示。
  */
 
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -17,7 +18,7 @@ const PHI = (1 + Math.sqrt(5)) / 2;
 // The leftover rectangle spins clockwise (right, down, left, up), converging
 // on the spiral's pole.
 // Anchored right-of-center so the pole (the zoom focus) sits in the gutter
-// beside the reading column rather than behind the text.
+// beside the reading column rather than behind the text. 在 1600x900 的 viewBox 内递归细分黄金矩形：剩余矩形按右、下、左、上的顺序顺时针旋转，最终收敛到螺旋极点；整体锚定在偏右位置，使极点（缩放焦点）落在正文栏旁的留白处，而不是文字背后。
 let cx = 560;
 let cy = 140;
 let cw = 1080;
@@ -51,7 +52,7 @@ const squarePaths = squares.map(
 );
 
 // Construction diagonals: the rectangle's diagonal and the reciprocal's,
-// which intersect at the pole.
+// which intersect at the pole. 辅助对角线：矩形自身的对角线与倒数矩形的对角线，二者相交于极点。
 const s0 = squares[0].s;
 const diagonals = [
 	`M ${rectA.x} ${rectA.y} L ${rectA.x + rectA.w} ${rectA.y + rectA.h}`,
@@ -61,7 +62,7 @@ const diagonals = [
 // One continuous logarithmic spiral around the pole: r shrinks by φ every
 // quarter turn. Anchoring it to the first square's corner makes it pass
 // through the matching corner of every deeper square (the corner orbit is the
-// same self-similar transform the spiral follows), so thread and grid agree.
+// same self-similar transform the spiral follows), so thread and grid agree. 绕极点绘制一条连续的对数螺旋：每转四分之一圈半径缩小 φ 倍；将其锚定在第一个正方形的角上，便能穿过每一层更深正方形对应的角（角的轨迹与螺旋遵循同一自相似变换），使曲线与网格严格吻合。
 const b = Math.log(PHI) / (Math.PI / 2);
 const anchor = { x: squares[0].x + squares[0].s, y: squares[0].y };
 const r0 = Math.hypot(anchor.x - pole.x, anchor.y - pole.y);
@@ -163,7 +164,7 @@ const spiralPath = `M ${spiralPoints.join(' L ')}`;
 		}
 	}
 
-	/* φ² scale + half turn maps the figure onto itself: the loop never shows. */
+	/* φ² scale + half turn maps the figure onto itself: the loop never shows. 放大 φ² 再加半圈旋转恰好把图形映射到自身，因此循环接缝永远不会暴露。 */
 	@keyframes phi-zoom {
 		from {
 			transform: scale(1) rotate(0deg);

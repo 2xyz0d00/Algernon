@@ -4,6 +4,7 @@ import quotesData from '../data/quotes.json';
 /*
  * Stateful terminal-style quote component for hero/about sections.
  * Supports one-shot and looping modes while remaining resilient to Astro route swaps.
+ * 有状态的终端风格语录组件，用于 hero/关于页；支持一次性与循环模式，且在 Astro 路由切换下依然稳定。
  */
 
 type Quote = {
@@ -15,11 +16,11 @@ type Quote = {
 };
 
 interface Props {
-	// Optional inline quote text; when set, JSON data is bypassed.
+	// Optional inline quote text; when set, JSON data is bypassed. 可选的直接传入语录；设置后将跳过 JSON 数据。
 	text?: string;
-	// One-shot mode for pages that should stop updating after first render.
+	// One-shot mode for pages that should stop updating after first render. 一次性模式，供首次渲染后不再更新的页面使用。
 	once?: boolean;
-	// Fixed height prevents surrounding layout drift when quote length changes.
+	// Fixed height prevents surrounding layout drift when quote length changes. 固定高度可避免语录长度变化时周边布局抖动。
 	fixedHeight?: boolean;
 }
 
@@ -79,7 +80,7 @@ const encodedQuotes = encodeURIComponent(JSON.stringify(quotes));
 			return;
 		}
 
-		// Shared manager avoids duplicate timers when multiple terminal instances coexist.
+		// Shared manager avoids duplicate timers when multiple terminal instances coexist. 共享管理器在多个终端实例共存时避免出现重复定时器。
 		const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 		const registry = new WeakMap();
 
@@ -100,7 +101,7 @@ const encodedQuotes = encodeURIComponent(JSON.stringify(quotes));
 		};
 
 		const stopRoot = (root) => {
-			// Soft stop lets in-flight async loops exit without throwing or leaking.
+			// Soft stop lets in-flight async loops exit without throwing or leaking. 柔性停止让进行中的异步循环干净退出，既不抛错也不泄漏。
 			const state = registry.get(root);
 			if (state) state.active = false;
 		};
@@ -125,7 +126,7 @@ const encodedQuotes = encodeURIComponent(JSON.stringify(quotes));
 				: [];
 
 			if (quotes.length === 0) {
-				// Explicit message prevents a blank card when quote data is malformed.
+				// Explicit message prevents a blank card when quote data is malformed. 显式提示可避免语录数据异常时出现空白卡片。
 				textEl.textContent = 'Quote data is empty or invalid.';
 				cursorEl.classList.add('hidden');
 				return;
@@ -142,7 +143,7 @@ const encodedQuotes = encodeURIComponent(JSON.stringify(quotes));
 					return quotes[0];
 				}
 				let idx = Math.floor(Math.random() * quotes.length);
-				// Avoid immediate repeats to preserve the perception of rotation.
+				// Avoid immediate repeats to preserve the perception of rotation. 避免连续重复，维持“轮换”的观感。
 				while (idx === lastIndex) idx = Math.floor(Math.random() * quotes.length);
 				lastIndex = idx;
 				return quotes[idx];

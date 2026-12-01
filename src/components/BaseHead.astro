@@ -2,6 +2,7 @@
 /*
  * Shared document head for every route.
  * Centralizing this keeps metadata/base-path behavior consistent across environments.
+ * 共享的文档 head，全站路由复用；集中在此可让元数据与 base 路径行为在不同环境下保持一致。
  */
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
@@ -10,11 +11,11 @@ import { SITE_TITLE } from '../consts';
 import { API_BASE, TOKEN_KEY } from '../lib/config';
 
 interface Props {
-	// Human-readable page title used by document title and social metadata.
+	// Human-readable page title used by document title and social metadata. 用于文档标题和社交元数据的可读页面标题。
 	title: string;
-	// Summary used by search/social cards and meta description.
+	// Summary used by search/social cards and meta description. 供搜索/社交卡片与 meta description 使用的摘要。
 	description: string;
-	// Optional social preview image; falls back to the branded OG card.
+	// Optional social preview image; falls back to the branded OG card. 可选的社交预览图；未设置时回退到品牌 OG 卡片。
 	image?: ImageMetadata | string;
 	alternateLanguages?: { lang: 'zh-CN' | 'en'; href: string }[];
 	noindex?: boolean;
@@ -24,19 +25,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, image, alternateLanguages = [], noindex = false } = Astro.props;
 const BASE = import.meta.env.BASE_URL;
-// Branded share card (1200x630) is the default for Discord/Twitter/OG previews.
+// Branded share card (1200x630) is the default for Discord/Twitter/OG previews. 品牌分享卡片（1200x630）是 Discord/Twitter/OG 预览的默认图。
 const usesDefaultOgImage = !image;
 const ogImagePath = typeof image === 'string' ? image : image?.src ?? `${BASE}image/og-default.png`;
 const ogImageURL = new URL(ogImagePath, Astro.url);
 const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 ---
 
-<!-- Global Metadata -->
+<!-- Global Metadata 全局元数据 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<!-- Keep View Transitions globally enabled so only targeted links/routes opt out when needed. -->
+<!-- Keep View Transitions globally enabled so only targeted links/routes opt out when needed. 全局启用 View Transitions，仅让需要确定性渲染的特定链接/路由退出。 -->
 <ClientRouter />
-<!-- Favicon set generated from the original avatar (scripts/generate-brand-assets.mjs). -->
+<!-- Favicon set generated from the original avatar (scripts/generate-brand-assets.mjs). 这套 favicon 由原始头像生成（见 scripts/generate-brand-assets.mjs）。 -->
 <link rel="icon" type="image/x-icon" href={`${BASE}image/favicon.ico`} />
 <link rel="shortcut icon" href={`${BASE}image/favicon.ico`} />
 <link rel="icon" type="image/png" sizes="32x32" href={`${BASE}image/favicon-32.png`} />
@@ -51,7 +52,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font preconnect -->
+<!-- Font preconnect 字体预连接 -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <style is:inline>
@@ -77,10 +78,10 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 	rel="stylesheet"
 	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap"
 />
-<!-- 品牌字标字体，仅按 "Zhu's Blog" 实际用到的字符做子集化（体积约几 KB）。 -->
+<!-- 品牌字标字体，仅按 "Algernon's Blog" 实际用到的字符做子集化（体积约几 KB）。 -->
 <link
 	rel="stylesheet"
-	href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&text=Zhu%27s%20Blog%E2%80%99&display=swap"
+	href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&text=Algernon%27s%20Blog%E2%80%99&display=swap"
 />
 <!-- 代码字体设为可选加载，以避免大段代码块在首次绘制后因字体度量变化而重排（闪烁/跳动）。 -->
 <link
@@ -88,20 +89,20 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 	href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=optional"
 />
 
-<!-- Canonical URL -->
+<!-- Canonical URL 规范化链接（canonical） -->
 {!noindex && <link rel="canonical" href={canonicalURL} />}
 {noindex && <meta name="robots" content="noindex, follow" />}
 {alternateLanguages.map(({ lang, href }) => (
 	<link rel="alternate" hreflang={lang} href={new URL(href, Astro.site)} />
 ))}
 
-<!-- Primary Meta Tags -->
+<!-- Primary Meta Tags 主要 meta 标签 -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="google-site-verification" content="c9eLQFflOQPGAa5ykLn2PnyXDt5rup4VJNQe3P8hW7Y" />
 
-<!-- Open Graph / Facebook / Discord -->
+<!-- Open Graph / Facebook / Discord 分享卡片元数据 -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:url" content={Astro.url} />
@@ -110,21 +111,21 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 <meta property="og:image" content={ogImageURL} />
 {usesDefaultOgImage && <meta property="og:image:width" content="1200" />}
 {usesDefaultOgImage && <meta property="og:image:height" content="630" />}
-{usesDefaultOgImage && <meta property="og:image:alt" content="Zhu's Blog — Research · Engineering · Notes" />}
+{usesDefaultOgImage && <meta property="og:image:alt" content="Algernon's Blog — Research · Engineering · Notes" />}
 
-<!-- Twitter -->
+<!-- Twitter Twitter 卡片元数据 -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={ogImageURL} />
 
-<!-- Browser chrome tinting; kept in sync with the user-chosen theme by script. -->
+<!-- Browser chrome tinting; kept in sync with the user-chosen theme by script. 浏览器界面着色，由脚本与用户所选主题保持同步。 -->
 <meta name="theme-color" content="#fafafa" />
 
 <script is:inline>
 	(() => {
-		// Apply theme before hydration to avoid light/dark flash during initial paint.
+		// Apply theme before hydration to avoid light/dark flash during initial paint. 在水合前应用主题，避免首屏绘制时出现明暗闪烁。
 		const storageKey = 'theme';
 		const root = document.documentElement;
 		const stored = localStorage.getItem(storageKey);
@@ -134,7 +135,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		root.dataset.theme = theme;
 
 		// Browser chrome color must follow the site theme (which can differ from
-		// the OS preference), so it is synced here and on every toggle.
+		// the OS preference), so it is synced here and on every toggle. 浏览器界面色必须跟随站点主题（可能与系统偏好不同），因此在此处以及每次切换时同步。
 		window.__syncThemeColor = (isDark) => {
 			const meta = document.querySelector('meta[name="theme-color"]');
 			if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#fafafa');
@@ -143,7 +144,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 	})();
 </script>
 <script define:vars={{ API_BASE, TOKEN_KEY }}>
-	// These legacy globals and imported clients share the same build-time configuration.
+	// These legacy globals and imported clients share the same build-time configuration. 这些遗留全局变量与导入的客户端共享同一份构建期配置。
 	window.__API_BASE = API_BASE;
 	window.__TOKEN_KEY = TOKEN_KEY;
 </script>
@@ -168,7 +169,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 <script is:inline>
 	(() => {
 		// Run once per browsing session: re-executing would stack a second
-		// MutationObserver and duplicate pointer listeners on document.
+		// MutationObserver and duplicate pointer listeners on document. 每个浏览会话只执行一次：重复执行会再叠加一个 MutationObserver，并在 document 上产生重复的指针监听。
 		if (window.__cursorScriptInit) return;
 		window.__cursorScriptInit = true;
 
@@ -421,6 +422,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		 * Both are progressive enhancements: without JS (or with reduced motion)
 		 * content stays fully visible and cards simply skip the glow.
 		 * Guarded so re-execution never duplicates document-level listeners.
+		 * 全站共用的打磨层交互：1）对 [data-reveal] 元素做滚动渐入；2）为 .card-spotlight 元素跟踪指针位置生成聚光灯。两者都是渐进增强：没有 JS 或开启减少动效时内容完整可见，卡片只是不显示光晕。已加守卫，重复执行不会产生重复的 document 级监听。
 		 */
 		if (window.__polishScriptInit) return;
 		window.__polishScriptInit = true;
@@ -447,7 +449,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 			};
 
 			const scanReveals = () => {
-				// Route swaps can reset the <html> class attribute, so re-assert before scanning.
+				// Route swaps can reset the <html> class attribute, so re-assert before scanning. 路由切换可能重置 <html> 的 class 属性，因此扫描前需重新断言。
 				document.documentElement.classList.add('js-reveal');
 				const io = ensureObserver();
 				const vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -455,7 +457,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 					// Reveal anything already in (or above) the viewport right away, so
 					// content never stays hidden if the IntersectionObserver callback is
 					// throttled (e.g. background tabs). Below-the-fold elements still
-					// animate in on scroll via the observer.
+					// animate in on scroll via the observer. 立即显示已在视口内（或其上方）的元素，这样即使 IntersectionObserver 回调被节流（例如后台标签页），内容也不会一直隐藏；首屏以下的元素仍由观察器在滚动时渐入。
 					const rect = el.getBoundingClientRect();
 					if (rect.top < vh * 0.95 && rect.bottom > -1) {
 						el.classList.add('revealed');
@@ -475,7 +477,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		}
 
 		// Directional page transitions: slide left/right based on nav order.
-		// The data attribute is consumed by ::view-transition CSS in global.css.
+		// The data attribute is consumed by ::view-transition CSS in global.css. 方向性页面转场：按导航顺序左右滑动；该 data 属性由 global.css 中的 ::view-transition CSS 消费。
 		{
 			const NAV_ORDER = { '': 0, blog: 1, tags: 2, links: 3, about: 4 };
 			const segmentFor = (url) => {

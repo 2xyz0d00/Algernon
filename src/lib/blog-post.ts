@@ -3,7 +3,7 @@ import { API_BASE } from './config';
 let activeViewsRoot: HTMLElement | null = null;
 
 const scrollToTopIfNoHash = () => {
-	// Manual restoration prevents stale scroll positions when View Transitions swap pages.
+	// Manual restoration prevents stale scroll positions when View Transitions swap pages. 手动恢复滚动位置，避免 View Transitions 换页后停留在过期位置。
 	try {
 		if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 	} catch {}
@@ -13,13 +13,13 @@ const scrollToTopIfNoHash = () => {
 };
 
 const initTocActiveState = () => {
-	// Clean and re-bind because Astro swaps DOM without a full page refresh.
+	// Clean and re-bind because Astro swaps DOM without a full page refresh. 先清理再重新绑定，因为 Astro 换页不会整页刷新。
 	if (typeof window.__tocCleanup === 'function') {
 		window.__tocCleanup();
 		window.__tocCleanup = null;
 	}
 
-	// Get ALL TOC links from both sidebar and drawer (not scoped to viewport).
+	// Get ALL TOC links from both sidebar and drawer (not scoped to viewport). 取出侧栏与抽屉中的全部 TOC 链接（不按视口过滤）。
 	const links = Array.from(document.querySelectorAll<HTMLElement>('[data-toc-link]'));
 	const headings = Array.from(
 		document.querySelectorAll('.markdown-prose h2[id], .markdown-prose h3[id], .markdown-prose h4[id]')
@@ -36,7 +36,7 @@ const initTocActiveState = () => {
 		'dark:border-zinc-500/90',
 	];
 
-	// Helper: normalize heading ID for matching (decode URL-encoded IDs).
+	// Helper: normalize heading ID for matching (decode URL-encoded IDs). 辅助函数：归一化标题 ID 以便匹配（解码 URL 编码的 ID）。
 	const normalizeId = (id: string) => {
 		try {
 			return decodeURIComponent(id);
@@ -45,8 +45,8 @@ const initTocActiveState = () => {
 		}
 	};
 
-	// Map heading id -> all matching TOC links (both sidebar and drawer)
-	// Use normalized (decoded) IDs for matching with heading.id
+	// Map heading id -> all matching TOC links (both sidebar and drawer) 建立标题 id 到全部对应 TOC 链接的映射（侧栏与抽屉）。
+	// Use normalized (decoded) IDs for matching with heading.id 用归一化（已解码）的 ID 与 heading.id 匹配。
 	const linkMap = new Map<string, HTMLElement[]>();
 	for (const link of links) {
 		const rawId = link.dataset.tocLink || '';
@@ -71,7 +71,7 @@ const initTocActiveState = () => {
 		return style.display !== 'none' && style.visibility !== 'hidden';
 	};
 
-	// Scroll TOC link into view within its container (if container exists).
+	// Scroll TOC link into view within its container (if container exists). 把 TOC 链接滚动到其容器可视范围内（若容器存在）。
 	const ensureVisibleInToc = (link: HTMLElement) => {
 		const container = link.closest('[data-toc-scroll]');
 		if (!container) return;
@@ -83,7 +83,7 @@ const initTocActiveState = () => {
 		}
 	};
 
-	// Set active state for ALL matching links (sidebar + drawer).
+	// Set active state for ALL matching links (sidebar + drawer). 为所有对应链接设置激活态（侧栏 + 抽屉）。
 	const setActive = (id: string) => {
 		clearActive();
 		if (!id) return;
@@ -96,7 +96,7 @@ const initTocActiveState = () => {
 		}
 	};
 
-	// Use IntersectionObserver to detect which heading is currently visible.
+	// Use IntersectionObserver to detect which heading is currently visible. 用 IntersectionObserver 检测当前可见的标题。
 	let observer: IntersectionObserver | null = null;
 	let rafId = 0;
 	let currentId = '';
@@ -104,16 +104,16 @@ const initTocActiveState = () => {
 	const updateActive = () => {
 		if (rafId) cancelAnimationFrame(rafId);
 		rafId = requestAnimationFrame(() => {
-			// Find the first heading that is in the visible viewport area.
+			// Find the first heading that is in the visible viewport area. 找出位于可视区域内的第一个标题。
 			let newId = '';
 			for (const heading of headings) {
 				const rect = heading.getBoundingClientRect();
-				// Heading is "active" when its top is near the top of viewport.
+				// Heading is "active" when its top is near the top of viewport. 标题顶部接近视口顶部时视为“激活”。
 				if (rect.top <= 140) {
 					newId = heading.id;
 				}
 			}
-			// Also check if the first heading is below viewport (edge case).
+			// Also check if the first heading is below viewport (edge case). 同时检查第一个标题是否落在视口下方（边界情况）。
 			if (!newId && headings[0]) {
 				const firstRect = headings[0].getBoundingClientRect();
 				if (firstRect.top > 140) {
@@ -135,11 +135,11 @@ const initTocActiveState = () => {
 		updateActive();
 	};
 
-	// Try to use IntersectionObserver first (more accurate).
+	// Try to use IntersectionObserver first (more accurate). 优先使用 IntersectionObserver（更准确）。
 	try {
 		observer = new IntersectionObserver(
 			(entries) => {
-				// Find the topmost visible heading.
+				// Find the topmost visible heading. 找出最靠上的可见标题。
 				let topmost = null;
 				let topmostTop = Infinity;
 				for (const entry of entries) {
@@ -166,7 +166,7 @@ const initTocActiveState = () => {
 			if (heading.id) observer?.observe(heading);
 		});
 	} catch (e) {
-		// Fallback to scroll listener if IntersectionObserver fails.
+		// Fallback to scroll listener if IntersectionObserver fails. IntersectionObserver 不可用时退化为滚动监听。
 		window.addEventListener('scroll', updateActive, { passive: true });
 	}
 
@@ -183,14 +183,14 @@ const initTocActiveState = () => {
 	window.addEventListener('hashchange', onHashChange);
 	window.addEventListener('toc:sync-active', syncVisibleTocActive);
 
-	// Set initial active heading based on URL hash or scroll position.
+	// Set initial active heading based on URL hash or scroll position. 依据 URL hash 或滚动位置设置初始激活标题。
 	const rawHashId = window.location.hash.replace(/^#/, '');
 	const hashId = normalizeId(rawHashId);
 	if (hashId && linkMap.has(hashId)) {
 		currentId = hashId;
 		setActive(hashId);
 	} else if (!observer) {
-		// No observer, manually check scroll position.
+		// No observer, manually check scroll position. 没有观察器时，手动检查滚动位置。
 		updateActive();
 	}
 
@@ -208,13 +208,13 @@ const initTocActiveState = () => {
 };
 
 const initTocScrollFades = () => {
-	// Fades are computed from scroll state to hint overflow without extra permanent chrome.
+	// Fades are computed from scroll state to hint overflow without extra permanent chrome. 渐隐效果由滚动状态算出，在不增加常驻装饰的前提下提示内容可滚动。
 	if (typeof window.__tocFadeCleanup === 'function') {
 		window.__tocFadeCleanup();
 		window.__tocFadeCleanup = null;
 	}
 
-	// Only initialize fade effects for the current viewport's TOC container.
+	// Only initialize fade effects for the current viewport's TOC container. 只为当前视口所用的 TOC 容器初始化渐隐效果。
 	const isMobile = window.innerWidth < 768;
 	const tocContainer = document.querySelector(isMobile ? '[data-toc="drawer"]' : '[data-toc="sidebar"]');
 	if (!tocContainer) return;
@@ -283,7 +283,7 @@ const initTocScrollFades = () => {
 };
 
 const initImageLightbox = () => {
-	// Bind once globally; route swaps re-render nodes but should not duplicate listeners.
+	// Bind once globally; route swaps re-render nodes but should not duplicate listeners. 全局只绑定一次；路由切换会重渲染节点，但不应产生重复监听。
 	if (window.__imgLightboxBound) return;
 	window.__imgLightboxBound = true;
 
@@ -333,7 +333,7 @@ const initImageLightbox = () => {
 			}
 		};
 
-		// Brief fade-out unless the user prefers reduced motion.
+		// Brief fade-out unless the user prefers reduced motion. 短暂淡出，除非用户偏好减少动效。
 		if (immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			finishClose();
 			return;
@@ -377,7 +377,7 @@ const initImageLightbox = () => {
 
 		const { overlay } = getLightboxElements();
 		if (overlay && !overlay.classList.contains('hidden')) {
-			// Any click inside the open lightbox dismisses it (image included).
+			// Any click inside the open lightbox dismisses it (image included). 灯箱打开时，任意位置点击都会关闭（包括点在图片上）。
 			if (overlay.contains(rawTarget)) {
 				event.preventDefault();
 				closeLightbox();
@@ -404,7 +404,7 @@ const initImageLightbox = () => {
 };
 
 const resetPageScrollLocks = () => {
-	// Defensive unlock protects against interrupted lightbox flows during route changes.
+	// Defensive unlock protects against interrupted lightbox flows during route changes. 防御性解锁，避免路由切换打断灯箱流程后滚动被锁死。
 	document.documentElement.classList.remove('overflow-hidden');
 	const topOffset = Number.parseInt(document.body.style.top || '0', 10);
 	const shouldRestoreBody = document.body.style.position === 'fixed';
@@ -438,7 +438,7 @@ const initBackToTop = () => {
 		const max = Math.max(1, doc.scrollHeight - window.innerHeight);
 		const progress = Math.min(1, Math.max(0, window.scrollY / max));
 		// Surface while scrolling; fade out 3s after scrolling stops, unless
-			// the pointer/focus is holding it (tracked via data-held).
+			// the pointer/focus is holding it (tracked via data-held). 滚动时显示；停止滚动 3 秒后淡出，除非指针/焦点正停留在其上（通过 data-held 跟踪）。
 			if (window.scrollY > 480) {
 				button.classList.add('is-visible');
 				if (window.__backToTopIdle) clearTimeout(window.__backToTopIdle);
@@ -460,7 +460,7 @@ const initBackToTop = () => {
 
 	if (button.dataset.bound !== 'true') {
 		button.dataset.bound = 'true';
-			// Hover/focus holds the button visible so it never vanishes mid-reach.
+			// Hover/focus holds the button visible so it never vanishes mid-reach. 悬停/聚焦会让按钮保持可见，避免手还没点到就消失。
 			const holdBackToTop = () => {
 				button.dataset.held = 'true';
 				if (window.__backToTopIdle) { clearTimeout(window.__backToTopIdle); window.__backToTopIdle = 0; }
@@ -486,7 +486,7 @@ const initBackToTop = () => {
 		});
 	}
 
-	// Scroll/resize listeners bind once and dispatch to the current page's handler.
+	// Scroll/resize listeners bind once and dispatch to the current page's handler. 滚动/尺寸监听只绑定一次，并分发给当前页面的处理函数。
 	window.__backToTopSchedule = schedule;
 	if (window.__backToTopScrollBound !== true) {
 		window.__backToTopScrollBound = true;
@@ -500,7 +500,7 @@ const initBackToTop = () => {
 };
 
 const onPostPageLoad = () => {
-	// Centralize post-page bootstrapping so astro:page-load and astro:after-swap stay identical.
+	// Centralize post-page bootstrapping so astro:page-load and astro:after-swap stay identical. 集中文章页的启动逻辑，使 astro:page-load 与 astro:after-swap 行为完全一致。
 	if (!document.querySelector('.blog-post-page')) {
 		window.__tocCleanup?.();
 		window.__tocFadeCleanup?.();
@@ -533,7 +533,7 @@ const loadPostViews = async () => {
 		return;
 	}
 
-	// A new DOM root needs its count populated even when returning to the same article.
+	// A new DOM root needs its count populated even when returning to the same article. 即使回到同一篇文章，新的 DOM 根也需要重新填充计数。
 	if (activeViewsRoot === root) return;
 	activeViewsRoot = root;
 
@@ -609,7 +609,7 @@ const loadRelatedPostViews = async () => {
 	}));
 };
 
-// Code block enhancements (copy button, fold)
+// Code block enhancements (copy button, fold) 代码块增强（复制按钮、折叠）
 const initCodeBlocks = () => {
 	const CONFIG = { maxHeight: 400, copyTimeout: 2000 };
 	const setCodeActionsVisible = (pre: HTMLElement, visible: boolean) => {

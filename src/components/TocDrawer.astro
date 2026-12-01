@@ -5,6 +5,7 @@ import Toc from './Toc.astro';
  * Mobile TOC drawer:
  * - off-canvas list for article headings on small screens
  * - reuses Toc.astro so active-state styling stays in sync with desktop TOC
+ * 移动端 TOC 抽屉：小屏上以离屏列表展示文章标题；复用 Toc.astro，使激活态样式与桌面 TOC 保持同步。
  */
 type TocHeading = {
 	depth: number;
@@ -13,7 +14,7 @@ type TocHeading = {
 };
 
 interface Props {
-	// Headings extracted from article markdown.
+	// Headings extracted from article markdown. 从文章 markdown 中提取的标题。
 	headings?: TocHeading[];
 }
 
@@ -67,7 +68,7 @@ const tocItems = headings.filter((item) => item.depth === 2 || item.depth === 3)
 		const drawer = document.getElementById('toc-drawer');
 		const overlay = document.getElementById('toc-overlay');
 		const closeBtn = document.getElementById('toc-menu-close');
-		// Guard against duplicate listeners after Astro client-side swaps.
+		// Guard against duplicate listeners after Astro client-side swaps. 防止 Astro 客户端切换后出现重复监听。
 		if (!trigger || !drawer || !overlay || !closeBtn || trigger.dataset.tocBound === 'true') return;
 		trigger.dataset.tocBound = 'true';
 		const TRANSITION_MS = 220;
@@ -125,7 +126,7 @@ const tocItems = headings.filter((item) => item.depth === 2 || item.depth === 3)
 			overlay.classList.remove('hidden');
 			document.documentElement.classList.add('overflow-hidden');
 			document.body.classList.add('overflow-hidden');
-			// Trigger transform animation in next frame to ensure transition classes are applied cleanly.
+			// Trigger transform animation in next frame to ensure transition classes are applied cleanly. 在下一帧再触发 transform 动画，确保过渡类干净生效。
 			window.requestAnimationFrame(setOpenVisualState);
 			window.requestAnimationFrame(() => {
 				window.dispatchEvent(new CustomEvent('toc:refresh'));
@@ -137,7 +138,7 @@ const tocItems = headings.filter((item) => item.depth === 2 || item.depth === 3)
 		closeBtn.addEventListener('click', closeDrawer);
 		overlay.addEventListener('click', closeDrawer);
 
-		// TOC links: close drawer and unlock scroll immediately before navigation
+		// TOC links: close drawer and unlock scroll immediately before navigation 目录链接：跳转前立即关闭抽屉并解除滚动锁定
 		const tocLinks = drawer.querySelectorAll('[data-toc-link]');
 		for (const link of tocLinks) {
 			link.addEventListener('click', () => {
@@ -146,7 +147,7 @@ const tocItems = headings.filter((item) => item.depth === 2 || item.depth === 3)
 			});
 		}
 
-		// Always normalize initial state so hydration order does not leak an open drawer.
+		// Always normalize initial state so hydration order does not leak an open drawer. 始终归一化初始状态，避免水合顺序导致抽屉意外保持打开。
 		forceClosedState();
 	};
 
@@ -171,17 +172,17 @@ const tocItems = headings.filter((item) => item.depth === 2 || item.depth === 3)
 				overlay.classList.add('hidden');
 			}, 220);
 		});
-		// Bind ESC handler only once globally to avoid stacked listeners.
+		// Bind ESC handler only once globally to avoid stacked listeners. ESC 处理函数全局只绑定一次，避免监听叠加。
 		document.documentElement.dataset.tocEscBound = 'true';
 	}
 
-	// Defensive: ensure scroll is unlocked when leaving page
+	// Defensive: ensure scroll is unlocked when leaving page 防御性处理：离开页面时确保滚动锁定已解除。
 	window.addEventListener('pagehide', () => {
 		document.documentElement.classList.remove('overflow-hidden');
 		document.body.classList.remove('overflow-hidden');
 	});
 
-	// Defensive: ensure scroll is unlocked on page navigation
+	// Defensive: ensure scroll is unlocked on page navigation 防御性处理：页面导航时确保滚动锁定已解除。
 	document.addEventListener('astro:page-load', () => {
 		document.documentElement.classList.remove('overflow-hidden');
 		document.body.classList.remove('overflow-hidden');

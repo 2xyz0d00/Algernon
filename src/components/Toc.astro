@@ -2,6 +2,7 @@
 /*
  * Pure TOC list renderer used by both desktop sidebar and mobile drawer.
  * A shared `data-toc-link` contract allows one active-state script to style both.
+ * 纯 TOC 列表渲染器，桌面侧栏与移动抽屉共用；共享的 data-toc-link 约定让同一段激活态脚本能给两者同时上样式。
  */
 type TocHeading = {
 	depth: number;
@@ -10,7 +11,7 @@ type TocHeading = {
 };
 
 interface Props {
-	// Headings generated from markdown render pipeline.
+	// Headings generated from markdown render pipeline. 由 markdown 渲染管线生成的标题列表。
 	headings?: TocHeading[];
 }
 
@@ -26,7 +27,7 @@ const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3 || h.dept
 					<li class:list={['m-0', item.depth === 3 && 'pl-3', item.depth === 4 && 'pl-4']}>
 						<a
 							href={`#${encodeURIComponent(item.slug)}`}
-							// Stable key consumed by BlogPost observer logic for active section highlighting.
+							// Stable key consumed by BlogPost observer logic for active section highlighting. 供 BlogPost 观察器逻辑使用的稳定 key，用于高亮当前章节。
 							data-toc-link={item.slug}
 							class="block rounded-md border-l-2 border-transparent px-2 py-1 text-[13px] leading-5 font-medium text-zinc-500 no-underline transition-colors hover:bg-zinc-100/70 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-zinc-100"
 						>

@@ -6,12 +6,13 @@
  * tapered shaft, and a full base (apophyge, double torus, plinth) landing on
  * a ground line — the column visibly touches down instead of fading out.
  * Two columns per side, horizontally separated so strokes never overlap.
+ * 首页左右留白的爱奥尼柱廊草图（xl 及以上视口）。建筑线稿风格，带粗细层级：T 形爱奥尼柱头（顶板 + 带眼窝的双涡卷 + 蛋饰带）、带凹槽并向上收分的柱身，以及完整柱础（柱脚凹弧、双圆环、方形柱座）落在地平线上——柱子是实打实落地的，而非淡出消失。每侧两根柱子，水平错开以保证线条不重叠。
  */
 
-// One Ionic column as stroke-only paths (viewBox 0 0 100 640).
-// vector-effect keeps every weight constant no matter how the box is stretched.
+// One Ionic column as stroke-only paths (viewBox 0 0 100 640). 用纯描边路径绘制一根爱奥尼柱（viewBox 0 0 100 640）。
+// vector-effect keeps every weight constant no matter how the box is stretched. vector-effect 使线宽在容器被拉伸时保持恒定。
 const COLUMN_PATHS = `
-	<!-- ===== Capital: gold fillet, abacus, double volutes, egg band ===== -->
+	<!-- ===== Capital: gold fillet, abacus, double volutes, egg band ===== 柱头：金色圆棱、顶板、双涡卷、蛋饰带 -->
 	<path d="M20 4 H80" class="pc-line-gold" vector-effect="non-scaling-stroke" />
 	<rect x="16" y="8" width="68" height="7" class="pc-line" vector-effect="non-scaling-stroke" />
 	<path d="M36 15 C16 15 6 24 6 36 C6 48 14 55 24 54 C32 53 36 46 32 40 C29 35 22 35 20 40 C19 44 22 47 25 46" class="pc-line" vector-effect="non-scaling-stroke" />
@@ -22,14 +23,14 @@ const COLUMN_PATHS = `
 	<circle cx="75.5" cy="42.5" r="1.4" class="pc-eye" />
 	<path d="M38 21 q3.5 7 7 0 M46.5 21 q3.5 7 7 0 M55 21 q3.5 7 7 0" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
 	<path d="M33 57 H67" class="pc-line" vector-effect="non-scaling-stroke" />
-	<!-- ===== Fluted, tapered shaft ===== -->
+	<!-- ===== Fluted, tapered shaft ===== 带凹槽、向上收分的柱身 -->
 	<path d="M33 62 L29 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
 	<path d="M67 62 L71 562" class="pc-line-bold" vector-effect="non-scaling-stroke" />
 	<path d="M39.8 62 L37.4 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
 	<path d="M46.6 62 L45.8 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
 	<path d="M53.4 62 L54.2 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
 	<path d="M60.2 62 L62.6 562" class="pc-line pc-line-faint" vector-effect="non-scaling-stroke" />
-	<!-- ===== Base: apophyge and double torus settling straight onto the ground ===== -->
+	<!-- ===== Base: apophyge and double torus settling straight onto the ground ===== 柱础：柱脚凹弧与双圆环，直接落在地面上 -->
 	<path d="M29 562 C29 574 25 580 19 582" class="pc-line" vector-effect="non-scaling-stroke" />
 	<path d="M71 562 C71 574 75 580 81 582" class="pc-line" vector-effect="non-scaling-stroke" />
 	<path d="M16 582 H84" class="pc-line" vector-effect="non-scaling-stroke" />
@@ -41,13 +42,13 @@ const COLUMN_PATHS = `
 	<path d="M12 606 C8 608 8 616 12 618" class="pc-line" vector-effect="non-scaling-stroke" />
 	<path d="M88 606 C92 608 92 616 88 618" class="pc-line" vector-effect="non-scaling-stroke" />
 	<path d="M12 618 H88" class="pc-line" vector-effect="non-scaling-stroke" />
-	<!-- Ground line with a soft pooled shadow beneath -->
+	<!-- Ground line with a soft pooled shadow beneath 地平线，下方带柔和的聚积阴影 -->
 	<ellipse cx="50" cy="626" rx="52" ry="4.5" class="pc-ground-shadow" />
 	<ellipse cx="50" cy="627" rx="64" ry="5.5" class="pc-ground-shadow pc-ground-shadow-wide" />
 	<path d="M-8 621 H108" class="pc-line-bold" vector-effect="non-scaling-stroke" />
 `;
 
-// Gold pop-dots shimmering on the shaft (percent positions of the column box).
+// Gold pop-dots shimmering on the shaft (percent positions of the column box). 柱身上闪动的金色光点（按柱体容器的百分比定位）。
 const nearSparks = [
 	{ left: 46, top: 18, delay: '0s', dur: '4.1s' },
 	{ left: 58, top: 30, delay: '1.4s', dur: '3.3s' },

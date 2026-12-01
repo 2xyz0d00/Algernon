@@ -1,5 +1,5 @@
 ---
-// SettingsModal.astro - User settings modal with avatar editing
+// SettingsModal.astro - User settings modal with avatar editing 带头像编辑功能的用户设置弹窗
 ---
 
 <div
@@ -128,7 +128,7 @@
 		const openModal = async () => {
 			if (!modal) return;
 
-			// Fetch current user info
+			// Fetch current user info 获取当前用户信息
 			const { getCurrentUser } = window.__auth || {};
 			if (getCurrentUser) {
 				try {
@@ -149,7 +149,7 @@
 				}
 			}
 
-			// Check admin status via Cloudflare Access
+			// Check admin status via Cloudflare Access 通过 Cloudflare Access 检查管理员身份
 			try {
 				const { isAdmin } = await checkAdmin();
 				const adminLink = document.getElementById('settings-admin-link');
@@ -218,7 +218,7 @@
 				const nextAvatarUrl = avatarUrlInput.value.trim();
 				const nextUsername = usernameInput.value.trim();
 
-				// Update avatar if changed
+				// Update avatar if changed 头像有变更时更新
 				if (nextAvatarUrl && nextAvatarUrl !== currentAvatar) {
 					const avatarResult = await updateProfileAvatar(nextAvatarUrl);
 					if (!avatarResult.ok || !avatarResult.user) {
@@ -227,7 +227,7 @@
 					currentAvatar = avatarResult.user.avatar || nextAvatarUrl;
 				}
 
-				// Update username if changed
+				// Update username if changed 用户名有变更时更新
 				if (nextUsername && nextUsername !== currentUsername) {
 					const usernameResult = await updateProfileUsername(nextUsername);
 					if (!usernameResult.ok || !usernameResult.user) {
@@ -259,13 +259,13 @@
 			setStatus('');
 		};
 
-		// Listen for custom open-settings event
+		// Listen for custom open-settings event 监听自定义的 open-settings 事件
 		modal?.addEventListener('open-settings', openModal);
 
-		// Close on backdrop click
+		// Close on backdrop click 点击遮罩时关闭
 		modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-		// Close on close button click
+		// Close on close button click 点击关闭按钮时关闭
 		modalClose?.addEventListener('click', closeModal);
 		saveButton?.addEventListener('click', saveAll);
 		resetButton?.addEventListener('click', resetForm);
@@ -274,7 +274,7 @@
 			if (settingsAvatar) settingsAvatar.src = value || currentAvatar || fallbackAvatar;
 		});
 
-		// Close on Escape key
+		// Close on Escape key 按 Esc 键关闭
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape' && modal && !modal.classList.contains('invisible')) closeModal();
 		});

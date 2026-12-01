@@ -3,6 +3,7 @@
 /*
  * Astro runtime configuration:
  * Cloudflare Pages serves the canonical site from the root path in every build.
+ * Astro 运行时配置：Cloudflare Pages 每次构建都从根路径提供正式站点。
  */
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
@@ -19,6 +20,7 @@ import tailwindcss from '@tailwindcss/vite';
  * > [!IMPORTANT]
  * > [!WARNING]
  * > [!CAUTION]
+ * 极简的 GitHub 风格提示框解析器，用于 markdown 引用块；支持 NOTE / TIP / IMPORTANT / WARNING / CAUTION 五种类型。
  */
 function remarkGitHubAlertFallback() {
 	const ALERT_TYPES = new Set(['note', 'tip', 'important', 'warning', 'caution']);
@@ -84,6 +86,7 @@ const runtimeSite = 'https://danarnoux.com';
 /*
  * Rewrites markdown `<img src="/image/...">` to include the active base path.
  * This prevents broken images when the same markdown is built for different hosts.
+ * 把 markdown 中的 <img src="/image/..."> 改写为带上当前 base 路径，避免同一份 markdown 在不同主机上构建时图片失效。
  */
 /** @param {string} basePath */
 function rehypePrefixPublicImageBase(basePath) {

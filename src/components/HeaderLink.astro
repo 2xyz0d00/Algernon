@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'astro/types';
 /*
  * Nav link primitive used by Header.
  * Encapsulates active-state detection so navigation styling stays consistent everywhere.
+ * 页头使用的导航链接基础组件；把激活态判断封装在内，使全站导航样式保持一致。
  */
 type Props = HTMLAttributes<'a'>;
 
@@ -13,7 +14,7 @@ const pathname = Astro.url.pathname.replace(baseUrl, '/');
 const subpath = pathname.match(/[^\/]+/g);
 const normalizedHref = typeof href === 'string' ? href.replace(baseUrl, '/').replace(/\/+$/, '/') : href;
 const firstSegmentPath = subpath?.[0] ? `/${subpath[0]}/` : '/';
-// Segment-level match keeps parent sections highlighted across nested routes.
+// Segment-level match keeps parent sections highlighted across nested routes. 按路径段匹配，使父级栏目在嵌套路由下仍保持高亮。
 const isActive = normalizedHref === pathname || normalizedHref === firstSegmentPath;
 ---
 

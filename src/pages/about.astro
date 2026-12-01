@@ -9,7 +9,7 @@ const nowText =
 ---
 
 <Layout
-	title="关于我 - 玄弦银竹"
+	title="About - 玄弦银竹"
 	description="玄弦银竹, 20岁是个大学生."
 	pubDate={new Date("Feb 11 2026")}
 	updatedDate={new Date("2026-11-29")}
@@ -29,11 +29,7 @@ const nowText =
 		<section class="section-enter section-enter-delay-1 grid grid-cols-1 gap-6 items-start md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
 		<!-- 左侧：文字区域 -->
 		<div class="hero-enter hero-enter-delay-2 max-w-[40rem]">
-			I am 玄弦银竹, from China. I am currently interning at a research
-			institute, where my work focuses on firmware reverse engineering. I
-			care about practical engineering, clear reasoning, and building
-			systems that can be explained and reproduced. This blog is my
-			long-term notebook for experiments, tools, and technical decisions.
+			
 		</div>
 		<!-- 右侧：终端组件 -->
 		<div class="hero-enter hero-enter-delay-2 w-full max-w-sm justify-self-end md:self-start">
@@ -41,18 +37,6 @@ const nowText =
 		</div>
 	</section>
 
-		<h2>Contact(联系方式)</h2>
-		<p>
-			联系我最好的方式是通过本网站底部的contact按钮。你也可以通过通过GitHub和Bilibili找到我。
-		</p>
+	
 	</div>
 </Layout>
-
-<script>
-	document.querySelectorAll(".contact-link").forEach((btn) => {
-		btn.addEventListener("click", () => {
-			const event = new CustomEvent("open-contact-modal");
-			window.dispatchEvent(event);
-		});
-	});
-</script>

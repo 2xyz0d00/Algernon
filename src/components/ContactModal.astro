@@ -1,5 +1,5 @@
 ---
-// ContactModal.astro - Apple-style contact form modal
+// ContactModal.astro - Apple-style contact form modal 苹果风格的联系表单弹窗
 ---
 
 <div
@@ -94,7 +94,7 @@
 
 	let turnstileWidgetId: string | null = null;
 
-	// Load Turnstile script and render widget
+	// Load Turnstile script and render widget 加载 Turnstile 脚本并渲染组件
 	function initTurnstile() {
 		if (typeof (window as any).turnstile !== 'undefined' && turnstileContainer && !turnstileWidgetId) {
 			const sitekey = turnstileContainer.getAttribute('data-sitekey');
@@ -112,7 +112,7 @@
 		}
 	}
 
-	// Get token from specific widget
+	// Get token from specific widget 从指定组件获取 token
 	function getTurnstileToken(): string {
 		if (typeof (window as any).turnstile !== 'undefined' && turnstileWidgetId) {
 			return (window as any).turnstile.getResponse(turnstileWidgetId) || '';
@@ -120,7 +120,7 @@
 		return '';
 	}
 
-	// Load Turnstile script
+	// Load Turnstile script 加载 Turnstile 脚本
 	function loadTurnstileScript(): Promise<void> {
 		return new Promise((resolve) => {
 			if (typeof (window as any).turnstile !== 'undefined') {
@@ -156,7 +156,7 @@
 			submitBtn.disabled = true;
 			submitBtn.textContent = 'Sending...';
 
-			// Wait for Turnstile token
+			// Wait for Turnstile token 等待 Turnstile token
 			let attempts = 0;
 			while (attempts < 20) {
 				const token = getTurnstileToken();
@@ -194,7 +194,7 @@
 		if (!modal || !modalClose) return;
 
 		const openModal = async () => {
-			// Load Turnstile if not loaded
+			// Load Turnstile if not loaded 未加载时加载 Turnstile
 			await loadTurnstileScript();
 			initTurnstile();
 
@@ -217,7 +217,7 @@
 				content.classList.add('scale-95', 'opacity-0');
 				content.classList.remove('scale-100', 'opacity-100');
 			}
-			// Reset form state
+			// Reset form state 重置表单状态
 			form?.classList.remove('hidden');
 			successDiv?.classList.add('hidden');
 			const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement;
@@ -247,11 +247,11 @@
 			}
 		});
 
-		// Expose open function globally
+		// Expose open function globally 将打开函数暴露到全局
 		(window as any).openContactModal = openModal;
 	};
 
-	// Initialize
+	// Initialize 初始化
 	initContactModal();
 	document.addEventListener('astro:page-load', initContactModal);
 </script>

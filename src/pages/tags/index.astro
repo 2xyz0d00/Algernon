@@ -32,7 +32,7 @@ const sortedTags = [...tagCount.entries()].sort((a, b) => {
 	return a[1].label.localeCompare(b[1].label, 'en', { sensitivity: 'base' });
 });
 
-// Tag-cloud sizing: chip scale tracks how often each tag is used.
+// Tag-cloud sizing: chip scale tracks how often each tag is used. 标签云尺寸：标签块的缩放比例随使用频率变化。
 const counts = sortedTags.map(([, meta]) => meta.count);
 const maxCount = counts.length ? Math.max(...counts) : 1;
 const minCount = counts.length ? Math.min(...counts) : 1;

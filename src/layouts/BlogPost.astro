@@ -13,7 +13,7 @@ import TocDrawer from '../components/TocDrawer.astro';
 import { getPostAnalyticsKey } from '../utils/postAnalytics';
 import { getTagSlug } from '../utils/tags';
 
-/* Blog post layout coordinates desktop TOC, mobile drawer TOC, and route-transition-safe scripts. */
+/* Blog post layout coordinates desktop TOC, mobile drawer TOC, and route-transition-safe scripts. 文章页布局：协调桌面 TOC、移动抽屉 TOC，以及可在路由切换后安全执行的脚本。 */
 type Props = Omit<CollectionEntry<'blog'>['data'], 'heroImage' | 'draft' | 'important' | 'importantOrder'> & {
 	heroImage?: ImageMetadata | string;
 	profileImage?: string;
@@ -52,7 +52,7 @@ const {
 
 const BASE = import.meta.env.BASE_URL;
 const withBase = (path: string) => {
-	// Keep public asset references resilient across root and subpath deployments.
+	// Keep public asset references resilient across root and subpath deployments. 让公共资源引用在根路径与子路径部署下都保持可用。
 	if (!path) return path;
 	if (path.startsWith('http://') || path.startsWith('https://')) return path;
 	if (path.startsWith(BASE)) return path;
@@ -61,7 +61,7 @@ const withBase = (path: string) => {
 
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3 || h.depth === 4);
 const hasToc = tocItems.length > 0;
-// Reading time is character-based to stay language-neutral for mixed CN/EN content.
+// Reading time is character-based to stay language-neutral for mixed CN/EN content. 阅读时长按字符数计算，以便对中英混排内容保持语言中立。
 const chars = rawBody.replace(/\s+/g, '').length;
 const minutes = Math.max(1, Math.ceil(chars / 950));
 const charsLabel = chars.toLocaleString('en-US');
@@ -77,15 +77,15 @@ const alternateLanguages: { lang: 'zh-CN' | 'en'; href: string }[] = languageSwi
 		<BaseHead title={`${title} | Dan's Blog`} description={description} image={heroImage} alternateLanguages={alternateLanguages} />
 	</head>
 	<body>
-		<!-- Optional decorative background layer (e.g. the About page meteor shower). -->
+		<!-- Optional decorative background layer (e.g. the About page meteor shower). 可选的装饰背景层（例如关于页的流星雨）。 -->
 		<slot name="background" />
-		<!-- Scroll-driven reading progress; hidden automatically where unsupported. -->
+		<!-- Scroll-driven reading progress; hidden automatically where unsupported. 滚动驱动的阅读进度条；不支持的环境自动隐藏。 -->
 		<div class="reading-progress" aria-hidden="true"></div>
 		<Header showTocButton={hasToc} />
 		<MobileDrawer />
 		<TocDrawer headings={tocItems} />
 
-		<!-- Page fade is CSS-driven so route changes remain smooth even when shared-element transitions are bypassed. -->
+		<!-- Page fade is CSS-driven so route changes remain smooth even when shared-element transitions are bypassed. 页面淡入淡出由 CSS 驱动，即使用共享元素转场被绕过，路由切换依然平滑。 -->
 		<main class="blog-post-page page-fade-in min-h-screen min-w-0 w-full py-10 md:py-14" transition:name="page-main" transition:animate="fade">
 			<div class:list={[
 				'mx-auto min-w-0 px-4 sm:px-6 lg:px-8',
@@ -107,7 +107,7 @@ const alternateLanguages: { lang: 'zh-CN' | 'en'; href: string }[] = languageSwi
 									hasToc ? (
 										<TocSidebar headings={tocItems} />
 									) : (
-										// Placeholder keeps first paint geometry stable when a post has no headings.
+										// Placeholder keeps first paint geometry stable when a post has no headings. 文章没有标题时用占位符保持首屏几何稳定。
 										<div
 											class="min-h-[220px] rounded-2xl border border-transparent bg-transparent"
 											aria-hidden="true"
@@ -232,7 +232,7 @@ const alternateLanguages: { lang: 'zh-CN' | 'en'; href: string }[] = languageSwi
 							</div>
 						</article>
 
-						<!-- Related Posts Section -->
+						<!-- Related Posts Section 相关文章区块 -->
 						{
 							relatedPosts.length > 0 && (
 								<section class="mt-12 border-t border-zinc-200 pt-10 dark:border-zinc-700">

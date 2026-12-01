@@ -5,11 +5,12 @@
  * with randomized spawn point, speed, angle, length and per-dot jitter, so
  * nothing ever lines up. Renders behind content (z-index -1), never captures
  * pointer events, pauses in hidden tabs, and skips entirely for reduced motion.
+ * 波普风流星层：点状光迹自顶部边缘坠落。每颗流星是一小串半调圆点（头部明亮、尾部渐隐），生成点、速度、角度、长度与每个点的抖动全部随机，因此永不整齐。渲染在内容之后（z-index -1），不拦截指针事件，标签页隐藏时暂停，减少动效时整体跳过。
  */
 interface Props {
-	// Spawn-rate multiplier: 1 = full shower (about), ~0.45 = light drizzle (home).
+	// Spawn-rate multiplier: 1 = full shower (about), ~0.45 = light drizzle (home). 生成速率倍数：1 表示满密度流星雨（关于页），约 0.45 表示细雨效果（首页）。
 	density?: number;
-	// Height of the fall zone as a percentage of the viewport.
+	// Height of the fall zone as a percentage of the viewport. 下落区域高度，按视口高度的百分比计。
 	heightVh?: number;
 }
 
@@ -34,7 +35,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 		right: 0;
 		z-index: -1;
 		pointer-events: none;
-		/* Soft bottom fade so meteors dissolve instead of hitting a hard edge. */
+		/* Soft bottom fade so meteors dissolve instead of hitting a hard edge. 底部柔化渐隐，让流星消散而不是撞上硬边。 */
 		-webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
 		mask-image: linear-gradient(180deg, #000 70%, transparent);
 	}
@@ -60,7 +61,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 			if (!ctx) return;
 
 			const density = Math.max(0.1, Number(layer.dataset.density) || 1);
-			// Concurrent cap scales with density so dense showers feel genuinely busy.
+			// Concurrent cap scales with density so dense showers feel genuinely busy. 并发上限随密度缩放，让高密度流星雨真正显得繁忙。
 			const maxMeteors = Math.max(4, Math.round(8 * density));
 
 			let width = 0;
@@ -79,7 +80,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 			const meteors = [];
 
 			const spawn = () => {
-				const angle = Math.PI / 2 + (Math.random() * 0.5 - 0.1); // mostly downward, leaning left
+				const angle = Math.PI / 2 + (Math.random() * 0.5 - 0.1); // mostly downward, leaning left 主要向下，略偏左
 				const trail = 5 + Math.floor(Math.random() * 4);
 				const jitter = [];
 				for (let i = 0; i < trail; i++) {
@@ -90,7 +91,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 					y: -24,
 					dx: Math.cos(angle),
 					dy: Math.sin(angle),
-					speed: 150 + Math.random() * 210, // px per second
+					speed: 150 + Math.random() * 210, // px per second 像素/秒
 					trail,
 					jitter,
 					spacing: 9 + Math.random() * 5,
@@ -146,7 +147,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 						ctx.beginPath();
 						ctx.arc(px, py, radius, 0, Math.PI * 2);
 						ctx.fill();
-						// Soft halo on the head dot only.
+						// Soft halo on the head dot only. 仅在头部圆点上加柔和光晕。
 						if (i === 0) {
 							ctx.fillStyle = `rgba(${rgb}, ${alpha * 0.22})`;
 							ctx.beginPath();
@@ -186,7 +187,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 			};
 
 			// Full teardown so route swaps and tab switches can never revive a
-			// loop that draws to a detached canvas.
+			// loop that draws to a detached canvas. 彻底销毁实例，确保路由切换与标签页切换都不会复活一个向已脱离文档的 canvas 绘制的循环。
 			const destroy = () => {
 				destroyed = true;
 				stop();
@@ -197,7 +198,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 				document.removeEventListener('astro:before-swap', destroy);
 			};
 
-			// Replace any instance left over from a previous route.
+			// Replace any instance left over from a previous route. 替换上一次路由遗留的实例。
 			if (typeof window.__meteorDestroy === 'function') window.__meteorDestroy();
 			window.__meteorDestroy = destroy;
 
@@ -209,7 +210,7 @@ const { density = 1, heightVh = 58 } = Astro.props as Props;
 		};
 
 		// Keep exactly one document-level page-load hook no matter how many times
-		// this inline script re-executes across View Transition navigations.
+		// this inline script re-executes across View Transition navigations. 无论这段内联脚本在 View Transition 导航中重复执行多少次，document 级的 page-load 钩子始终只保留一个。
 		window.__meteorInit = initMeteors;
 		if (!window.__meteorPageLoadBound) {
 			window.__meteorPageLoadBound = true;

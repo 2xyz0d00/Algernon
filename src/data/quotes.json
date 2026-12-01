@@ -39,6 +39,9 @@
   { "text": "And those who were seen dancing were thought to be insane by those who could not hear the music.", "author": "Friedrich Nietzsche", "lang": "en", "tag": "philosophy" },
   { "text": "Wer mit Ungeheuern kämpft, mag zusehen, dass er nicht dabei zum Ungeheuer wird.", "author": "Friedrich Nietzsche", "lang": "de", "tag": "philosophy" },
 
-  { "text": "I write to understand, not to explain.", "author": "Dan", "lang": "en", "tag": "personal", "easterEgg": true },
-  { "text": "Day before yesterday I saw a rabbit, and yesterday a deer, and today, you.", "author": "The Dandelion Girl", "lang": "en", "tag": "literature" }
+  { "text": "Day before yesterday I saw a rabbit, and yesterday a deer, and today, you.", "author": "The Dandelion Girl", "lang": "en", "tag": "literature" },
+
+   { "text": "只要想起一生中后悔的事，梅花便落满了南山。", "author": "张枣《镜中》", "lang": "zh", "tag": "literature" },
+
+  { "text": "I write to understand, not to explain.", "author": "Dan", "lang": "en", "tag": "personal", "easterEgg": true }
 ]

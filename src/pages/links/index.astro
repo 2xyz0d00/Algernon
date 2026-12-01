@@ -344,10 +344,10 @@ const projectLinks = links.filter((item) => item.kind === 'project');
 				syncButtons();
 			}
 
-			// Initialize on page load
+			// Initialize on page load 页面加载时初始化
 			initFriends();
 
-			// Re-initialize on View Transitions
+			// Re-initialize on View Transitions View Transitions 时重新初始化
 			document.addEventListener('astro:page-load', initFriends);
 		</script>
 		<style>

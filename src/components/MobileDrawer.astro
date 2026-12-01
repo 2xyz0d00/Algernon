@@ -4,11 +4,12 @@ import { getNavLinks } from '../data/navLinks';
 /*
  * Mobile navigation drawer.
  * Works as a body-level overlay layer so it is not clipped by page containers.
+ * 移动端导航抽屉；以 body 级浮层工作，避免被页面容器裁切。
  */
 const BASE = import.meta.env.BASE_URL;
 const NAV_LINKS = getNavLinks(BASE);
 
-// Segment-level active detection so the current section is highlighted in the drawer.
+// Segment-level active detection so the current section is highlighted in the drawer. 按路径段判断激活状态，使抽屉中当前栏目保持高亮。
 const pathname = Astro.url.pathname.replace(BASE, '/');
 const firstSegment = pathname.match(/[^\/]+/g)?.[0];
 const firstSegmentPath = firstSegment ? `/${firstSegment}/` : '/';
@@ -31,7 +32,7 @@ const isActive = (href: string) => {
 >
 	<div class="mb-5 flex items-center justify-between border-b border-zinc-200/70 pb-4 dark:border-zinc-800/70">
 		<a href={BASE} data-drawer-link class="brand-wordmark m-0 inline-flex items-baseline gap-1 text-[1.35rem] leading-none text-zinc-900 no-underline dark:text-zinc-100">
-			<span>Zhu<span class="brand-apostrophe">&rsquo;</span>s</span>
+			<span>Algernon<span class="brand-apostrophe">&rsquo;</span>s</span>
 			<span class="italic text-zinc-500 dark:text-zinc-400">Blog</span>
 		</a>
 		<button
@@ -84,7 +85,7 @@ const isActive = (href: string) => {
 
 <style is:global>
 	/* Staggered entrance: links settle in one after another as the drawer slides
-	   open (keyed off the .translate-x-0 open state, so no JS wiring needed). */
+	   open (keyed off the .translate-x-0 open state, so no JS wiring needed). 交错入场：抽屉滑开时链接逐个落位（由 .translate-x-0 打开态驱动，无需额外 JS 接线）。 */
 	#mobile-drawer [data-drawer-link] {
 		opacity: 0;
 		transform: translateX(-7px);
@@ -116,7 +117,7 @@ const isActive = (href: string) => {
 		const drawer = document.getElementById('mobile-drawer');
 		const overlay = document.getElementById('mobile-overlay');
 		const closeBtn = document.getElementById('mobile-menu-close');
-		// Avoid duplicate listeners after client-side route swaps.
+		// Avoid duplicate listeners after client-side route swaps. 客户端路由切换后避免重复监听。
 		if (!trigger || !drawer || !overlay || !closeBtn || trigger.dataset.drawerBound === 'true') return;
 		trigger.dataset.drawerBound = 'true';
 		const TRANSITION_MS = 220;
@@ -168,7 +169,7 @@ const isActive = (href: string) => {
 			drawer.classList.remove('hidden');
 			overlay.classList.remove('hidden');
 			document.documentElement.classList.add('overflow-hidden');
-			// Defer transform class toggle to next frame so transition runs reliably.
+			// Defer transform class toggle to next frame so transition runs reliably. 把 transform 类的切换推迟到下一帧，确保过渡动画可靠执行。
 			window.requestAnimationFrame(setOpenVisualState);
 		};
 
@@ -204,11 +205,11 @@ const isActive = (href: string) => {
 				overlay.classList.add('hidden');
 			}, 220);
 		});
-		// Bound once globally; avoids stacking ESC handlers across route transitions.
+		// Bound once globally; avoids stacking ESC handlers across route transitions. 全局只绑定一次，避免路由切换时叠加多个 ESC 处理函数。
 		document.documentElement.dataset.drawerEscBound = 'true';
 	}
 
-	// Defensive: ensure scroll is unlocked when leaving page
+	// Defensive: ensure scroll is unlocked when leaving page 防御性处理：离开页面时确保滚动锁定已解除。
 	window.addEventListener('pagehide', () => {
 		document.documentElement.classList.remove('overflow-hidden');
 	});

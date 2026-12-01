@@ -11,6 +11,7 @@ export interface User {
 
 /**
  * Read token from URL hash and store to localStorage
+ * 从 URL hash 读取 token 并存入 localStorage
  */
 export function storeTokenFromHash(): string | null {
 	if (typeof window === 'undefined') return null;
@@ -22,7 +23,7 @@ export function storeTokenFromHash(): string | null {
 	try {
 		const token = decodeURIComponent(match[1]);
 		localStorage.setItem(TOKEN_KEY, token);
-		// Remove hash from URL
+		// Remove hash from URL 从 URL 中移除 hash
 		history.replaceState(null, '', window.location.pathname);
 		return token;
 	} catch {
@@ -32,6 +33,7 @@ export function storeTokenFromHash(): string | null {
 
 /**
  * Get authentication token from localStorage
+ * 从 localStorage 获取认证 token
  */
 export function getToken(): string | null {
 	if (typeof window === 'undefined') return null;
@@ -41,6 +43,7 @@ export function getToken(): string | null {
 
 /**
  * Get current logged in user
+ * 获取当前已登录用户
  */
 export async function getUser(): Promise<User | null> {
 	const token = getToken();
@@ -80,6 +83,7 @@ export async function getUser(): Promise<User | null> {
 
 /**
  * Logout current user
+ * 退出当前用户登录
  */
 export async function logout(): Promise<void> {
 	const token = getToken();
@@ -101,6 +105,7 @@ export async function logout(): Promise<void> {
 
 /**
  * Send email login link
+ * 发送邮箱登录链接
  */
 export async function sendEmailLogin(email: string, turnstileToken?: string): Promise<{ ok: boolean; error?: string }> {
 	try {
@@ -126,6 +131,7 @@ export async function sendEmailLogin(email: string, turnstileToken?: string): Pr
 
 /**
  * Send contact message
+ * 发送联系表单消息
  */
 export async function sendContactMessage(
 	name: string,

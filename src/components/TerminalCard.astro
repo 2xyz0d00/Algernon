@@ -2,6 +2,7 @@
 /*
  * Lightweight terminal-style quote card.
  * Kept as a simple visual component for static contexts where full quote orchestration is unnecessary.
+ * 轻量的终端风格语录卡片；用于不需要完整语录编排的静态场景，保持为一个简单视觉组件。
  */
 const QUOTES = [
 	'We are what we repeatedly do. Excellence, then, is not an act, but a habit.',
@@ -41,7 +42,7 @@ const quote = QUOTES[Math.floor(Math.random() * QUOTES.length)];
 
 <script is:inline>
 	(() => {
-		// Only animate typing when motion is allowed; preserve instant readability otherwise.
+		// Only animate typing when motion is allowed; preserve instant readability otherwise. 仅在允许动效时才播放打字动画；否则保持即时可读。
 		const cards = document.querySelectorAll('[data-terminal-card]');
 		if (!cards.length) return;
 

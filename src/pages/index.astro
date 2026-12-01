@@ -12,7 +12,7 @@ import TerminalQuote from '../components/TerminalQuote.astro';
 import { BILIBILI_URL, GITHUB_URL, SITE_TITLE } from '../consts';
 
 const BASE = import.meta.env.BASE_URL;
-// Keep home preview aligned with list pagination size for consistent editorial cadence.
+// Keep home preview aligned with list pagination size for consistent editorial cadence. 首页预览条数与列表分页大小保持一致，以维持统一的编排节奏。
 const posts = (await getCollection('blog'))
 	.filter((post) => !import.meta.env.PROD || post.data.draft !== true)
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -22,7 +22,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="zh_CN">
 	<head>
 		<BaseHead title={`${SITE_TITLE} - Research, Engineering & Technical Notes`} description="A personal blog about research, engineering workflows, and reproducible long-form writing.涵盖编程、技术笔记和实践。" />
 	</head>
@@ -50,7 +50,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 						<h1 class="brand-wordmark flex flex-wrap items-center gap-x-2.5 gap-y-1" transition:name="page-title" transition:animate="fade">
 							<BrandMark class="h-[2.3rem] -ml-1 self-center md:h-[3.05rem]" />
 							<span class="text-[2.55rem] leading-none text-zinc-900 dark:text-zinc-100 md:text-[3.4rem]">
-								Zhu<span class="brand-apostrophe">&rsquo;</span>s
+								Algernon<span class="brand-apostrophe">&rsquo;</span>s
 							</span>
 							<span class="text-[2.55rem] italic leading-none text-zinc-600 dark:text-zinc-300 md:text-[3.4rem]">
 								Blog
@@ -61,10 +61,10 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 						</p>
 						<div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
 							<span class="apple-meta-pill">
-								<span class="apple-meta-pill-label">Research</span>
+								<span class="apple-meta-pill-label">Life</span>
 							</span>
 							<span class="apple-meta-pill">
-								<span class="apple-meta-pill-label">Engineering</span>
+								<span class="apple-meta-pill-label">literature</span>
 							</span>
 							<span class="apple-meta-pill">
 								<span class="apple-meta-pill-label">Notes</span>
@@ -72,10 +72,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 						</div>
 						<div class="mt-3.5 flex flex-wrap gap-2.5">
 							<span class="inline-flex items-center rounded-full border border-zinc-200/85 bg-white/78 px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-900/72 dark:text-zinc-300">
-								UI: English
-							</span>
-							<span class="inline-flex items-center rounded-full border border-zinc-200/85 bg-white/78 px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-sm dark:border-zinc-700/80 dark:bg-zinc-900/72 dark:text-zinc-300">
-								Content: Chinese (long-form)
+								内容: 编程、技术笔记和实践
 							</span>
 						</div>
 						<div class="mt-3.5 flex items-center gap-2">
@@ -165,6 +162,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 				 * size follow two layered sine waves so the band reads as a slow,
 				 * left-to-right current with twinkling crests.
 				 * Pauses off-screen / in hidden tabs; reduced motion gets one static frame.
+				 * 波普风点阵飘带：canvas 上的漂移半调波浪。金色点配少量蓝色点缀与空心环；亮度与尺寸跟随两层正弦波，使整条带子读起来像缓慢左→右的水流，波峰带闪烁。离开视口或标签页隐藏时暂停；减少动效时只渲染一帧静态画面。
 				 */
 				const initDotsBand = () => {
 					const wrap = document.querySelector('[data-dots-band]');
@@ -220,7 +218,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 						const rowGap = height / (ROWS + 1);
 
 						for (const d of dots) {
-							// Primary wave travels right; the slower secondary wave breaks uniformity.
+							// Primary wave travels right; the slower secondary wave breaks uniformity. 主波向右传播，速度较慢的次波用来打破单调。
 							const wave = Math.sin(d.x * 0.018 - t * 1.55 + d.row * 0.85);
 							const drift = Math.sin(d.x * 0.0065 + t * 0.6 + d.phase);
 							const y = rowGap * (d.row + 1) + wave * 7 + drift * 3;
@@ -280,7 +278,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 					};
 
 					// Full teardown so route swaps and tab switches can never revive a
-					// loop that draws to a detached canvas.
+					// loop that draws to a detached canvas. 彻底销毁实例，确保路由切换与标签页切换都不会复活一个向已脱离文档的 canvas 绘制的循环。
 					const destroy = () => {
 						destroyed = true;
 						stop();
@@ -292,7 +290,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 						document.removeEventListener('astro:before-swap', destroy);
 					};
 
-					// Replace any instance left over from a previous route.
+					// Replace any instance left over from a previous route. 替换上一次路由遗留的实例。
 					if (typeof window.__dotsBandDestroy === 'function') window.__dotsBandDestroy();
 					window.__dotsBandDestroy = destroy;
 
@@ -316,7 +314,7 @@ const HOME_WALLPAPER = 'https://img.danarnoux.com/misc/home-2rd1yuubn4hc1.webp';
 				};
 
 				// Keep exactly one document-level page-load hook no matter how many times
-				// this inline script re-executes across View Transition navigations.
+				// this inline script re-executes across View Transition navigations. 无论这段内联脚本在 View Transition 导航中重复执行多少次，document 级的 page-load 钩子始终只保留一个。
 				window.__dotsBandInit = initDotsBand;
 				if (!window.__dotsBandPageLoadBound) {
 					window.__dotsBandPageLoadBound = true;

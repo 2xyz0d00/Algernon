@@ -11,9 +11,10 @@ import SettingsModal from './SettingsModal.astro';
  * - provides primary navigation on desktop
  * - exposes mobile trigger hooks for navigation/TOC drawers
  * - owns theme toggle and social identity actions
+ * 全站页头：桌面端提供主导航；为导航/TOC 抽屉暴露移动端触发钩子；负责主题切换与社交身份相关操作。
  */
 interface Props {
-	// Enables TOC trigger only for pages that actually provide headings.
+	// Enables TOC trigger only for pages that actually provide headings. 仅在真正提供标题的页面上启用目录入口。
 	showTocButton?: boolean;
 }
 
@@ -26,7 +27,7 @@ const { showTocButton = false } = Astro.props as Props;
 <header class="site-header sticky top-0 z-50 border-b border-zinc-200/70 bg-zinc-50/72 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/72">
 	<nav class="page-shell flex h-16 items-center justify-between gap-4">
 		<div class="flex items-center gap-6">
-			<!-- Stable trigger ID consumed by MobileDrawer script. -->
+			<!-- Stable trigger ID consumed by MobileDrawer script. 供 MobileDrawer 脚本消费的稳定触发 ID。 -->
 			<button
 				type="button"
 				id="mobile-menu-button"
@@ -39,7 +40,7 @@ const { showTocButton = false } = Astro.props as Props;
 				</svg>
 				<span>Menu</span>
 			</button>
-			<!-- TOC drawer binds to this trigger and only renders on mobile. -->
+			<!-- TOC drawer binds to this trigger and only renders on mobile. TOC 抽屉绑定此触发器，且仅在移动端渲染。 -->
 			{
 				showTocButton && (
 					<button
@@ -60,7 +61,7 @@ const { showTocButton = false } = Astro.props as Props;
 			<a href={`${BASE}`} class="group hidden no-underline md:inline" aria-label={SITE_TITLE}>
 				<span class="brand-wordmark inline-flex items-center gap-1.5 rounded-full border border-zinc-200/75 bg-white/70 px-3 py-1.5 text-zinc-800 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-md transition-all duration-200 group-hover:border-zinc-300/95 group-hover:bg-white/92 group-hover:text-zinc-950 dark:border-zinc-700/75 dark:bg-zinc-900/68 dark:text-zinc-100 dark:shadow-[0_8px_18px_rgba(0,0,0,0.16)] dark:group-hover:border-zinc-500/95 dark:group-hover:bg-zinc-800/92">
 					<BrandMark class="h-[1.2em] -ml-0.5" />
-					<span class="text-[1.06rem] leading-none">Zhu<span class="brand-apostrophe">&rsquo;</span>s</span>
+					<span class="text-[1.06rem] leading-none">Algernon<span class="brand-apostrophe">&rsquo;</span>s</span>
 					<span class="text-[1.06rem] italic leading-none text-zinc-500 transition-colors duration-200 group-hover:text-zinc-700 dark:text-zinc-400 dark:group-hover:text-zinc-200">Blog</span>
 				</span>
 			</a>
@@ -73,7 +74,7 @@ const { showTocButton = false } = Astro.props as Props;
 			</div>
 		</div>
 		<div class="flex items-center gap-2">
-			<!-- RSS Dropdown -->
+			<!-- RSS Dropdown RSS 下拉菜单 -->
 			<div class="relative" id="rss-dropdown">
 				<button
 					type="button"
@@ -158,7 +159,7 @@ const { showTocButton = false } = Astro.props as Props;
 					<span class="sr-only">Toggle theme</span>
 				</button>
 
-				<!-- Login button (shown when not logged in) -->
+				<!-- Login button (shown when not logged in) 登录按钮（未登录时显示） -->
 				<button type="button" id="auth-button" class="header-toolbar-button hidden h-9 items-center justify-center px-3 text-sm font-medium" data-auth-login>
 					Login
 				</button>
@@ -189,7 +190,7 @@ const { showTocButton = false } = Astro.props as Props;
 				<span class="sr-only">Toggle theme</span>
 			</button>
 
-			<!-- User dropdown (shown when logged in) -->
+			<!-- User dropdown (shown when logged in) 用户下拉菜单（已登录时显示） -->
 			<div id="user-dropdown" class="relative hidden" data-auth-user>
 				<button
 					type="button"
@@ -210,7 +211,7 @@ const { showTocButton = false } = Astro.props as Props;
 					class="absolute right-0 mt-2 w-56 rounded-2xl border border-zinc-200/80 bg-white/92 py-1.5 shadow-[0_18px_40px_rgba(15,23,42,0.14)] opacity-0 invisible transition-all duration-200 dark:border-zinc-700/80 dark:bg-zinc-900/92"
 					role="menu"
 				>
-					<!-- Header: avatar + username + subtitle -->
+					<!-- Header: avatar + username + subtitle 头部：头像 + 用户名 + 副标题 -->
 					<div class="border-b border-zinc-200/80 px-3 py-3 dark:border-zinc-700/80">
 						<div class="flex items-center gap-3">
 							<img
@@ -225,7 +226,7 @@ const { showTocButton = false } = Astro.props as Props;
 							</div>
 						</div>
 					</div>
-					<!-- Settings button -->
+					<!-- Settings button 设置按钮 -->
 					<button
 						type="button"
 						id="settings-button"
@@ -238,7 +239,7 @@ const { showTocButton = false } = Astro.props as Props;
 						</svg>
 						Settings
 					</button>
-					<!-- Footer: Logout -->
+					<!-- Footer: Logout 底部：退出登录 -->
 					<div class="mt-1 border-t border-zinc-200/80 pb-1 pt-1 dark:border-zinc-700/80">
 						<button
 							type="button"
@@ -515,7 +516,7 @@ const { showTocButton = false } = Astro.props as Props;
 				: (systemPrefersDark ? 'dark' : 'light');
 			root.classList.toggle('dark', theme === 'dark');
 			root.dataset.theme = theme;
-			// Route swaps restore the static head, so re-sync the browser chrome color.
+			// Route swaps restore the static head, so re-sync the browser chrome color. 路由切换会还原静态 head，因此需重新同步浏览器界面色。
 			if (typeof window.__syncThemeColor === 'function') window.__syncThemeColor(theme === 'dark');
 			return theme === 'dark';
 		};
@@ -549,7 +550,7 @@ const { showTocButton = false } = Astro.props as Props;
 					return;
 				}
 
-				// Expand the new theme as a circle from the click point for a tactile switch feel.
+				// Expand the new theme as a circle from the click point for a tactile switch feel. 以点击点为圆心用圆形扩散展开新主题，带来更有触感的切换体验。
 				const rect = button.getBoundingClientRect();
 				const x = event.clientX || rect.left + rect.width / 2;
 				const y = event.clientY || rect.top + rect.height / 2;
@@ -588,11 +589,11 @@ const { showTocButton = false } = Astro.props as Props;
 	};
 
 	initThemeToggle();
-	// Rebind on client-side navigation because header can be re-rendered by View Transitions.
+	// Rebind on client-side navigation because header can be re-rendered by View Transitions. 客户端导航时重新绑定，因为 Header 可能被 View Transitions 重新渲染。
 	document.addEventListener('astro:page-load', initThemeToggle);
 	document.addEventListener('astro:after-swap', initThemeToggle);
 
-	// RSS Dropdown
+	// RSS Dropdown RSS 下拉菜单
 	const initRssDropdown = () => {
 		const rssDropdown = document.getElementById('rss-dropdown');
 		const rssButton = document.getElementById('rss-button');
@@ -600,7 +601,7 @@ const { showTocButton = false } = Astro.props as Props;
 
 		if (!rssDropdown || !rssButton || !rssMenu) return;
 
-		// Prevent double binding
+		// Prevent double binding 防止重复绑定
 		if (rssButton.dataset.rssBound === 'true') return;
 		rssButton.dataset.rssBound = 'true';
 
@@ -620,17 +621,17 @@ const { showTocButton = false } = Astro.props as Props;
 			rssMenu.classList.add('hidden');
 		};
 
-		// Click to toggle on all devices (mobile-friendly)
+		// Click to toggle on all devices (mobile-friendly) 在所有设备上点击切换（对移动端友好）
 		rssButton.addEventListener('click', toggleDropdown);
 
-		// Close when clicking outside
+		// Close when clicking outside 点击外部时关闭
 		document.addEventListener('click', (e) => {
 			if (!rssDropdown.contains(e.target)) {
 				closeDropdown();
 			}
 		});
 
-		// Close on Escape
+		// Close on Escape 按 Esc 关闭
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape' && !rssMenu.classList.contains('hidden')) {
 				closeDropdown();

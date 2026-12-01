@@ -19,7 +19,7 @@ const { postSlug } = Astro.props;
 	</div>
 
 	<div id="comment-form-container" class="mt-6">
-		<!-- Show login prompt when not logged in -->
+		<!-- Show login prompt when not logged in 未登录时显示登录提示 -->
 		<div id="login-prompt" class="hidden">
 			<div class="flex flex-col items-start gap-3 rounded-2xl border border-zinc-200/80 bg-white/70 p-5 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800/80 dark:bg-zinc-950/50">
 				<p class="m-0 text-sm text-zinc-600 dark:text-zinc-300">Join the conversation — sign in to leave a comment.</p>
@@ -35,7 +35,7 @@ const { postSlug } = Astro.props;
 			</div>
 		</div>
 
-		<!-- Comment form - visible when logged in -->
+		<!-- Comment form - visible when logged in 评论表单，登录后可见 -->
 		<form id="comment-form" class="hidden space-y-3 rounded-2xl border border-zinc-200/80 bg-white/65 p-5 backdrop-blur-sm dark:border-zinc-800/80 dark:bg-zinc-950/45">
 			<div id="reply-to-indicator" class="hidden [&:not(.hidden)]:flex items-center gap-2 rounded-lg border border-[rgba(180,126,36,0.3)] bg-[rgba(180,126,36,0.07)] px-3 py-1.5 text-sm text-zinc-600 dark:border-[rgba(226,190,110,0.3)] dark:bg-[rgba(226,190,110,0.09)] dark:text-zinc-300">
 				<svg viewBox="0 0 20 20" class="h-3.5 w-3.5 text-[rgb(180,126,36)] dark:text-[rgb(226,190,110)]" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h8a4 4 0 0 1 4 4v3" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -63,7 +63,7 @@ const { postSlug } = Astro.props;
 		</form>
 	</div>
 
-	<!-- Comments list -->
+	<!-- Comments list 评论列表 -->
 	<div id="comments-container" class="mt-8 space-y-5" data-comments-container data-post-slug={postSlug}></div>
 </section>
 
@@ -197,7 +197,7 @@ const { postSlug } = Astro.props;
 		attachReplyHandlers();
 	};
 
-	// Attach reply button handlers
+	// Attach reply button handlers 绑定回复按钮的处理逻辑
 	const attachReplyHandlers = () => {
 		document.querySelectorAll('.reply-btn').forEach(btn => {
 			btn.addEventListener('click', (e) => {
@@ -214,7 +214,7 @@ const { postSlug } = Astro.props;
 		});
 	};
 
-	// Load comments
+	// Load comments 加载评论
 	async function loadComments(postSlug: string) {
 		const container = document.getElementById('comments-container');
 		if (!container) return;
@@ -231,7 +231,7 @@ const { postSlug } = Astro.props;
 		}
 	}
 
-	// Submit comment
+	// Submit comment 提交评论
 	async function submitComment(postSlug: string, content: string, parentId?: string) {
 		const token = getAuthToken();
 		if (!token) return { ok: false, error: 'Not logged in' };
@@ -257,7 +257,7 @@ const { postSlug } = Astro.props;
 		return { ok: response.ok, error: data.error, status: data.comment?.status as string | undefined };
 	}
 
-	// Initialize comments
+	// Initialize comments 初始化评论
 	const initComments = async () => {
 		const container = document.getElementById('comments-container');
 		if (!container) return;
@@ -271,7 +271,7 @@ const { postSlug } = Astro.props;
 		const loginPrompt = document.getElementById('login-prompt');
 		const commentForm = document.getElementById('comment-form');
 
-		// Show comment form if logged in
+		// Show comment form if logged in 已登录时显示评论表单
 		if (currentUser) {
 			if (loginPrompt) loginPrompt.classList.add('hidden');
 			if (commentForm) commentForm.classList.remove('hidden');
@@ -280,15 +280,15 @@ const { postSlug } = Astro.props;
 			if (commentForm) commentForm.classList.add('hidden');
 		}
 
-		// Load comments
+		// Load comments 加载评论
 		loadComments(postSlug);
 
-		// Bind form submit
+		// Bind form submit 绑定表单提交
 		const form = document.getElementById('comment-form');
 		if (form && form.dataset.bound !== 'true') {
 			form.dataset.bound = 'true';
 
-			// Cancel reply handler
+			// Cancel reply handler 取消回复的处理逻辑
 			document.getElementById('cancel-reply')?.addEventListener('click', () => {
 				replyingTo = null;
 				document.getElementById('reply-to-indicator')?.classList.add('hidden');

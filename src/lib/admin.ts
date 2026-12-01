@@ -1,8 +1,8 @@
 import { API_BASE } from './config';
 import { getToken } from './auth';
 
-// The Worker verifies the blog session or an Access identity supplied by Cloudflare.
-// Browsers must never invent CF-Access identity headers.
+// The Worker verifies the blog session or an Access identity supplied by Cloudflare. Worker 会校验博客会话，或校验 Cloudflare 提供的 Access 身份。
+// Browsers must never invent CF-Access identity headers. 浏览器绝不能自行伪造 CF-Access 身份头。
 function adminFetch(url: string, options: RequestInit = {}): Promise<Response> {
 	const headers = new Headers(options.headers);
 	const token = getToken();
@@ -76,7 +76,7 @@ export async function deleteComment(id: string): Promise<{ success: boolean }> {
 }
 
 export async function checkAdmin(): Promise<{ isAdmin: boolean; email: string | null }> {
-	// Send the actual session token and allow Cloudflare Access cookies when present.
+	// Send the actual session token and allow Cloudflare Access cookies when present. 发送真实的会话 token，并在存在时允许携带 Cloudflare Access cookie。
 	try {
 		const res = await adminFetch(`${API_BASE}/api/admin/check`);
 		if (!res.ok) return { isAdmin: false, email: null };

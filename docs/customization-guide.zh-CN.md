@@ -185,7 +185,7 @@ export const getNavLinks = (base: string) => [
 ```yaml
 ---
 title: "文章标题"              # 必填
-description: "一句话摘要"      # 必填，列表页/SEO 使用
+description: "一句话摘要，用于 meta description 与社交卡片，建议 60–160 字符，别写成标题的复述"      # 必填，列表页/SEO 使用
 pubDate: 2026-11-29           # 必填，发布日期
 updatedDate: 2026-11-30       # 可选，更新日期
 tags: ["astro", "教程"]        # 可选，标签

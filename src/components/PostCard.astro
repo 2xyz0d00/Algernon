@@ -7,20 +7,21 @@ import { getPostAnalyticsKey } from '../utils/postAnalytics';
 /*
  * Reusable post preview card used across all list surfaces.
  * Centralizing this component keeps spacing, typography, and tag behavior consistent.
+ * 所有列表场景复用的文章预览卡片；集中在此可让间距、排版与标签行为保持一致。
  */
 interface Props {
-	// Content entry rendered as a preview card.
+	// Content entry rendered as a preview card. 作为预览卡片渲染的内容条目。
 	post: CollectionEntry<'blog'>;
-	// Deployment-aware base path injected by parent pages.
+	// Deployment-aware base path injected by parent pages. 由父级页面注入的、适配部署环境的 base 路径。
 	base?: string;
-	// Allows cards to fit contexts that need different heading hierarchy.
+	// Allows cards to fit contexts that need different heading hierarchy. 允许卡片适配需要不同标题层级的场景。
 	titleTag?: 'h2' | 'h3';
 	titleClass?: string;
 	descriptionClass?: string;
-	// Per-breakpoint tag display limits to avoid title overlap on small cards.
+	// Per-breakpoint tag display limits to avoid title overlap on small cards. 各断点的标签显示上限，防止小卡片上标题与标签重叠。
 	maxMobile?: number;
 	maxDesktop?: number | null;
-	// Optional hard navigation switch to bypass View Transition for specific routes.
+	// Optional hard navigation switch to bypass View Transition for specific routes. 可选的硬导航开关，用于让特定路由绕过 View Transition。
 	reloadOnNavigate?: boolean;
 }
 
@@ -43,7 +44,7 @@ const Heading = titleTag;
 <div class="card-surface card-interactive card-spotlight relative h-full">
 	{
 		tags.length > 0 && (
-			// Mobile keeps tags in normal flow to prevent overlap; desktop pins them to the corner.
+			// Mobile keeps tags in normal flow to prevent overlap; desktop pins them to the corner. 移动端让标签留在常规文档流中以防重叠；桌面端将其固定在角落。
 			<div class="pointer-events-auto px-5 pt-5 md:absolute md:right-3 md:top-3 md:z-10 md:mt-0 md:flex md:max-w-[55%] md:flex-wrap md:justify-end md:gap-2 md:max-w-none md:flex-nowrap md:px-0 md:pt-0">
 				<TagBadges tags={tags} base={base} maxMobile={maxMobile} maxDesktop={maxDesktop} />
 			</div>

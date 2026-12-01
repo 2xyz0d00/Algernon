@@ -5,15 +5,16 @@
  * paired with a serif-italic accent word, and a calm subtitle — so secondary
  * pages feel designed rather than bare. An `actions` slot keeps room for page
  * controls (e.g. the Blog view switcher); the default slot drops in below.
+ * 列表/索引路由（Blog、Tags、Links）共用的编辑式页标题：呼应首页 hero 的语气——金色引题小标、大号无衬线标题配一个衬线斜体强调词，以及克制的副标题，让二级页面看起来经过设计而非裸奔。actions 插槽留给页面控件（如 Blog 视图切换器），默认插槽落在下方。
  */
 interface Props {
-	// Small uppercase kicker above the title.
+	// Small uppercase kicker above the title. 标题上方的小号大写引题。
 	eyebrow?: string;
-	// Plain sans portion of the title.
+	// Plain sans portion of the title. 标题中的常规无衬线部分。
 	title: string;
-	// Optional serif-italic accent word rendered after the title.
+	// Optional serif-italic accent word rendered after the title. 标题之后可选渲染的衬线斜体强调词。
 	accent?: string;
-	// Calm one-line description under the title.
+	// Calm one-line description under the title. 标题下方一行低调的描述。
 	subtitle?: string;
 }
 

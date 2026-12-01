@@ -4,6 +4,7 @@ import Toc from './Toc.astro';
 /*
  * Desktop TOC card wrapper.
  * Keeps visual framing separate from list logic so Toc.astro stays reusable.
+ * 桌面 TOC 卡片外壳；把视觉外框与列表逻辑分离，让 Toc.astro 保持可复用。
  */
 type TocHeading = {
 	depth: number;
@@ -12,7 +13,7 @@ type TocHeading = {
 };
 
 interface Props {
-	// Full heading list from the article renderer.
+	// Full heading list from the article renderer. 来自文章渲染器的完整标题列表。
 	headings?: TocHeading[];
 }
 

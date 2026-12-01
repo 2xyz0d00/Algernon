@@ -4,6 +4,7 @@
  * PNG-embedded multi-size favicon.ico, replacing the Astro template defaults.
  *
  *   node scripts/generate-brand-assets.mjs
+ * 一次性品牌资源生成器：构建整套 favicon（从原始头像圆形裁切）与内嵌 PNG 的多尺寸 favicon.ico，替换 Astro 模板默认资源。运行 node scripts/generate-brand-assets.mjs 即可。
  */
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -25,7 +26,7 @@ const circlePng = async (size) => {
 		.toBuffer();
 };
 
-// ICO container with PNG-compressed entries (supported since Windows Vista / all browsers).
+// ICO container with PNG-compressed entries (supported since Windows Vista / all browsers). 使用 PNG 压缩条目的 ICO 容器（Windows Vista 起及所有现代浏览器均支持）。
 const buildIco = (entries) => {
 	const header = Buffer.alloc(6);
 	header.writeUInt16LE(0, 0);
@@ -63,7 +64,7 @@ const main = async () => {
 		{ size: 48, buf: png48 },
 	]);
 
-	// SVG favicon wraps the 64px raster so the root svg route also shows the avatar.
+	// SVG favicon wraps the 64px raster so the root svg route also shows the avatar. SVG favicon 内嵌 64px 位图，使根路径下的 svg 也能显示头像。
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image href="data:image/png;base64,${png64.toString('base64')}" width="64" height="64"/></svg>`;
 
 	await Promise.all([
