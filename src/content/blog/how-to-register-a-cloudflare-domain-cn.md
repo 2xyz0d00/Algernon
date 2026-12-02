@@ -7,6 +7,7 @@ lang: "cn"
 author: "Dan"
 group: "how-to-register-a-cloudflare-domain"
 tags: ["Cloudflare", "Domain", "guide", "CN"]
+draft: true
 ---
 
 ## 前言

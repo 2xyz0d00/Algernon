@@ -10,6 +10,7 @@ group: "how-to-build-a-personal-blog"
 important: true
 importantOrder: 100
 typora-root-url: ./
+draft: true
 ---
 
 ## 前言
