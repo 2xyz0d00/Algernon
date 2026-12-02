@@ -1,5 +1,29 @@
 # Dan's Blog
 
+## Attribution / 来源声明
+
+This project is a modified version based on the original **Dan's Blog** project by **Dancncn**:
+
+- Original blog repository: https://github.com/Dancncn/DansBlog
+- Original backend worker repository: https://github.com/Dancncn/DansBlogs_worker
+- Original author: Dancncn
+
+I have modified the source code and renamed/reorganized this repository for my own use. This repository is **not** the official repository of the original author, and the original author does **not** endorse or maintain this modified version. All original copyright notices and license terms remain the property of their respective owners. Any modifications made in this repository are my own and should not be attributed to the original author.
+
+If the original project includes a `LICENSE` file, it has been retained in this repository. Please refer to the original repositories and their license terms for the original project's licensing information.
+
+---
+
+本项目是基于 **Dancncn** 的原始 **Dan's Blog** 项目修改而来：
+
+- 原博客仓库：https://github.com/Dancncn/DansBlog
+- 原后端 Worker 仓库：https://github.com/Dancncn/DansBlogs_worker
+- 原作者：Dancncn
+
+我对源码进行了修改，并对仓库进行了重命名/整理。本仓库**不是**原作者官方仓库，原作者也**未**对本修改版本提供背书或维护。原项目的版权声明和许可证条款归其各自权利人所有；本仓库中的修改内容由本仓库维护者负责，不应归因于原作者。
+
+本仓库已保留原 MIT 许可证和版权声明。原项目的版权声明和许可证条款归其各自权利人所有；本仓库中的修改内容由本仓库维护者负责，不应归因于原作者。
+
 A static Astro + Tailwind personal blog for research notes, engineering workflows, and reproducible long-form writing.
 
 [![Visit Live Site](https://img.shields.io/badge/Visit-Live%20Site-0f766e?style=for-the-badge&logo=cloudflare&logoColor=white)](https://danarnoux.com/)
