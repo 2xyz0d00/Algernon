@@ -352,8 +352,7 @@ const title = 'hello';
 | `Pagination.astro` | 分页条 | 改分页样式 |
 | `TagBadges.astro` | 标签徽章 | 改标签颜色/大小 |
 | `Toc.astro` / `TocSidebar.astro` / `TocDrawer.astro` | 文章目录三件套 | 改目录样式 |
-| `Comment.astro` | 评论框（调后端 API） | 改评论区样式 |
-| `LoginModal.astro` / `SettingsModal.astro` | 登录/设置弹窗 | 改弹窗内容与样式 |
+| `SettingsModal.astro` | 设置弹窗 | 改弹窗内容与样式 |
 | `MeteorShower.astro` | 流星雨背景动画 | 调流星密度/高度 |
 | `GoldenSpiral.astro` | 金色螺旋背景 | 开关/改颜色 |
 | `TerminalCard.astro` / `TerminalQuote.astro` | 终端风格语录卡片 | 改终端外观 |

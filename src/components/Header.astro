@@ -3,7 +3,6 @@ import { GITHUB_URL, SITE_TITLE } from '../consts';
 import { getNavLinks } from '../data/navLinks';
 import BrandMark from './BrandMark.astro';
 import HeaderLink from './HeaderLink.astro';
-import LoginModal from './LoginModal.astro';
 import SettingsModal from './SettingsModal.astro';
 
 /*
@@ -261,7 +260,6 @@ const { showTocButton = false } = Astro.props as Props;
 	</nav>
 </header>
 
-<LoginModal />
 <SettingsModal />
 
 <style is:global>
@@ -350,8 +348,6 @@ const { showTocButton = false } = Astro.props as Props;
 		const userDropdownButton = document.getElementById('user-dropdown-button');
 		const userDropdownMenu = document.getElementById('user-dropdown-menu');
 		const logoutButton = document.getElementById('logout-button');
-		const modal = document.getElementById('login-modal');
-		const modalClose = document.getElementById('login-modal-close');
 		const dropdownAvatar = document.getElementById('dropdown-user-avatar');
 		const settingsButton = document.getElementById('settings-button');
 		const fallbackAvatar = '/image/Algernon.jpg';
@@ -359,33 +355,6 @@ const { showTocButton = false } = Astro.props as Props;
 		if (!loginButton || !userDropdown || !userDropdownButton || !userDropdownMenu || !logoutButton || !settingsButton) {
 			return;
 		}
-
-		const openModal = () => {
-			if (!modal) return;
-			requestAnimationFrame(() => {
-				modal.classList.remove('opacity-0', 'invisible');
-				modal.classList.add('opacity-100');
-				const content = modal.querySelector('.modal-content');
-				if (content) {
-					content.classList.remove('scale-95', 'opacity-0');
-					content.classList.add('scale-100', 'opacity-100');
-				}
-				modal.setAttribute('aria-hidden', 'false');
-			});
-		};
-
-		const closeModal = () => {
-			if (!modal) return;
-			modal.classList.remove('opacity-100');
-			modal.classList.add('opacity-0');
-			const content = modal.querySelector('.modal-content');
-			if (content) {
-				content.classList.remove('scale-100', 'opacity-100');
-				content.classList.add('scale-95', 'opacity-0');
-			}
-			setTimeout(() => modal.classList.add('invisible'), 200);
-			modal.setAttribute('aria-hidden', 'true');
-		};
 
 		const toggleDropdown = () => {
 			if (!userDropdownButton || !userDropdownMenu) return;
@@ -454,12 +423,6 @@ const { showTocButton = false } = Astro.props as Props;
 			});
 		}
 
-		modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-		modalClose?.addEventListener('click', closeModal);
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && modal && !modal.classList.contains('invisible')) closeModal();
-		});
-
 		try {
 			storeTokenFromHash();
 			const hasToken = Boolean(getAuthToken());
@@ -479,21 +442,16 @@ const { showTocButton = false } = Astro.props as Props;
 				applyUserToUi(user);
 			}
 			/*
-			 * Login stays hidden on purpose. It is served by the upstream template
-			 * author's API (api.danarnoux.com), which rejects this origin with a 403
-			 * on the CORS preflight, so every login path would fail. Comment support
-			 * has been removed as well, leaving nothing that needs an account.
-			 * 登录按钮刻意不显示：它依赖模板作者的 API，本站跨域预检被 403 拒绝，
-			 * 任何登录方式都会失败；评论功能也已移除，没有需要账号的场景。
+			 * Login is intentionally disabled: the login modal has been removed and
+			 * the upstream template author's API rejects this origin. Comments are
+			 * gone too, so no account is needed.
+			 * 登录已停用：登录弹窗已移除，原作者 API 也拒绝本站来源；评论同样已移除，
+			 * 因此没有需要账号的场景。
 			 */
 		} catch (error) {
 			console.error('Auth error:', error);
 		}
 
-		if (loginButton.dataset.authBound !== 'true') {
-			loginButton.dataset.authBound = 'true';
-			loginButton.addEventListener('click', openModal);
-		}
 	};
 
 	initAuthButton();

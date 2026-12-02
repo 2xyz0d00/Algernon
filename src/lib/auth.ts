@@ -106,32 +106,6 @@ export async function logout(): Promise<void> {
 	}
 }
 
-/**
- * Send email login link
- * 发送邮箱登录链接
- */
-export async function sendEmailLogin(email: string, turnstileToken?: string): Promise<{ ok: boolean; error?: string }> {
-	try {
-		const response = await fetch(`${API_BASE}/api/auth/email/send`, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
-			body: JSON.stringify({ email, turnstileToken }),
-		});
-
-		const data = await response.json();
-
-		if (!response.ok) {
-			return { ok: false, error: data.error ?? 'Failed to send email' };
-		}
-
-		return { ok: true };
-	} catch (error) {
-		return { ok: false, error: 'Network error' };
-	}
-}
-
 export async function updateProfileAvatar(avatarUrl: string): Promise<{ ok: boolean; user?: User; error?: string }> {
 	const token = getToken();
 	if (!token) {

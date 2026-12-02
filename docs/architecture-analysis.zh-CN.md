@@ -166,7 +166,7 @@ frontmatter schema 关键字段：`title`、`description`、`pubDate`（必填�
 
 ### 用户系统
 
-`Comment.astro`（调后端评论 API）、`LoginModal.astro`（GitHub/邮箱登录）、`SettingsModal.astro`（用户设置）。联系表单 `ContactModal.astro` 已移除。
+`SettingsModal.astro`（用户设置）。`Comment.astro`、`LoginModal.astro`、`ContactModal.astro` 均已移除。
 
 ### 装饰效果
 
@@ -223,7 +223,7 @@ npm run ci = build + Playwright e2e + npm audit
 2. **View Transitions 全局保留**：`BaseHead` 的 `<ClientRouter/>` 为总开关，其余路由仍享过渡；路由方向滑动（前进/后退）依赖 `BaseHead` 内 `NAV_ORDER` 表（`{ '': 0, blog: 1, tags: 2, links: 3, about: 4 }`），**新增顶级页面需登记**。
 3. **代码块防重排**：禁 `max-content`、`line-height: 1.6`、禁连字、容器级横向溢出。
 4. **字体按角色分流**：正文 `swap`（可接受替换闪烁）、代码 `optional`（宁可不用也不闪）、品牌字子集化到 "Dan's Blog" 数个字形（约几 KB）。
-5. **TOC 重绑定**：客户端路由切换后脚本在 `astro:page-load` / `astro:after-swap` 重新挂载。**本项目所有新增全局交互脚本都应遵循此模式**（参考 LoginModal、SettingsModal 的实现）。
+5. **TOC 重绑定**：客户端路由切换后脚本在 `astro:page-load` / `astro:after-swap` 重新挂载。**本项目所有新增全局交互脚本都应遵循此模式**（参考 SettingsModal 的实现）。
 6. **全局事件解耦**：跨组件交互（如 About 页按钮 → Footer 弹窗）用 `CustomEvent` 广播，不直接 import。
 7. **主题防闪白**：`BaseHead` 主题脚本 `is:inline` 且必须先于首帧执行，勿挪动/异步化。
 
@@ -232,7 +232,7 @@ npm run ci = build + Playwright e2e + npm audit
 ## 8. 与 README 的已知偏差
 
 - `package.json` 的 `name` 是 `astro-blog`（非 DansBlog）
-- README 结构图中未列出 `Footer.astro`、`Comment.astro`、`LoginModal` 等实际存在的组件，以 `src/components/` 实际文件为准
+- README 结构图未列出 `Footer.astro` 等实际组件，以 `src/components/` 实际文件为准
 - `f:\project\Blog\image-store\` 是作者本机路径，他人环境需自行替换上传脚本对应路径
 - 残留目录 `astro-blog/` 可删除
 
