@@ -95,11 +95,11 @@ Cloudflare唯一存在一点不足，那就是不支持国内工信部备案，�
 
 点击进入以下网址 [https://www.cloudflare.com/zh-cn/products/registrar/](https://www.cloudflare.com/zh-cn/products/registrar/)，你可以看一下 Cloudflare 的域名注册介绍，这个网址也很容易搜到，在搜索引擎搜查 Cloudflare 域名购买就可以直达。你也可以选择左侧导航面板点击： 域注册 → 注册域，或者直接点击链接访问：[https://dash.cloudflare.com/domains](https://dash.cloudflare.com/domains)（右上角可以选择切换语言）
 
-![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step1.png)
+![](/image/how-to-register-a-cloudflare-domain/step1.png)
 
 搜索你需要的域名，我们以danarnoux为例，可以看到有很多后缀的域名
 
-![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step2.png)
+![](/image/how-to-register-a-cloudflare-domain/step2.png)
 
 至于这些域名后缀代表什么，我为您提供一份表格进行参考
 
@@ -128,7 +128,7 @@ Cloudflare唯一存在一点不足，那就是不支持国内工信部备案，�
 1. 选择好域名后，点击Confirm确认
 2. **按年计费**，选择你要购买的年份，注意选择支付方式后的 **Automatic renewal**（自动续期），选择是否勾选
 
-   ![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step3.png)
+   ![](/image/how-to-register-a-cloudflare-domain/step3.png)
 3. 填写相关信息，以及发票信息
 4. 选择银行卡支付的时候，一定要注意不要输错安全码，输错三次银行卡会被锁，后续只能挂失新开一张银行卡了。（银行卡）
 5. 如果你支付的时候出现银行卡被拒绝的情况，检查一下账户内美元余额，安全码是否输错，卡号是否输对，实在不行可以联系银行客服。在我支付的时候，还出现了一种问题，估计是地理位置和ip不一致被支付网关拒绝了，说人话就是我停止使用香港节点进行支付成功了。如果你也出现了这种情况，可以试试，只是支付会慢一点。
@@ -143,11 +143,11 @@ Cloudflare唯一存在一点不足，那就是不支持国内工信部备案，�
 
 点击左侧面板的 **Domains**，点击右侧的三个点进入配置页面配置 DNS。
 
-![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step4.png)
+![](/image/how-to-register-a-cloudflare-domain/step4.png)
 
 可以参照我的设置选择 CNAME 进行解析，打码的内容为不重要，**Cloudflare Proxy**（即橙色云）可默认勾选，提升网站速度和安全性。设置完后记得保存
 
-![](https://img.danarnoux.com/posts/how-to-register-a-cloudflare-domain/step5.png)
+![](/image/how-to-register-a-cloudflare-domain/step5.png)
 
 ---
 

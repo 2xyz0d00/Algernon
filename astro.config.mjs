@@ -81,7 +81,26 @@ function remarkGitHubAlertFallback() {
 }
 
 const runtimeBase = '/';
-const runtimeSite = 'https://danarnoux.com';
+
+/*
+ * Canonical origin for the whole site. Every absolute URL depends on it:
+ * <link rel="canonical">, og:url, hreflang pairs, JSON-LD, sitemap.xml and the
+ * RSS feeds. Pointing it at the wrong host makes search engines treat this
+ * deployment as a duplicate of that host, so it must follow the real domain.
+ * 全站绝对地址的来源：canonical、og:url、hreflang、JSON-LD、sitemap 与 RSS 都依赖它。
+ * 指错域名会让搜索引擎把本站当成那个域名的重复内容，因此必须跟随真实域名。
+ *
+ * Resolution order / 取值优先级：
+ *   1. SITE_URL  — explicit override, set it in Netlify env vars to pin a domain
+ *   2. URL       — injected automatically by Netlify as the site's primary URL
+ *   3. fallback  — local development / any other host
+ * 切换域名：优先改 Netlify 环境变量 SITE_URL；不设则自动用 Netlify 的 URL。
+ */
+const runtimeSite = (
+	process.env.SITE_URL?.trim() ||
+	process.env.URL?.trim() ||
+	'http://localhost:4321'
+).replace(/\/+$/, '');
 
 /*
  * Rewrites markdown `<img src="/image/...">` to include the active base path.

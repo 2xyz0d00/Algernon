@@ -48,7 +48,6 @@ npm run dev     # 启动本地开发服务器（默认 http://localhost:4321）
 | 站点名称、站点描述、社交链接 | `src/consts.ts` | ⭐ |
 | 关于页自我介绍 | `src/pages/about.astro` | ⭐⭐ |
 | 页脚版权文字（© Dan Arnoux...） | `src/components/Footer.astro` | ⭐ |
-| 联系方式弹窗内容 | `src/components/ContactModal.astro` | ⭐⭐ |
 | 顶部导航菜单 | `src/data/navLinks.ts` | ⭐ |
 | 友链页（Links 页所有卡片） | `src/data/links.ts` | ⭐⭐ |
 | 终端风格随机语录 | `src/data/quotes.json` | ⭐ |
@@ -166,6 +165,53 @@ export const getNavLinks = (base: string) => [
 | `og-default.png` | 未指定封面时，社交平台分享卡片用的默认图 |
 
 替换同名文件即可，**保持文件名和尺寸不变**最省事。
+
+### 1.8 站点域名 → 环境变量 `SITE_URL`（换域名时只改这一处）
+
+`astro.config.mjs` 里的 `site` 决定**全站所有绝对地址**。它不是写死在代码里的，而是从环境变量读，所以换域名时不用改任何代码。
+
+**受它影响的产物：**
+
+| 产物 | 位置 |
+|---|---|
+| `<link rel="canonical">` | 每个页面的 `<head>` |
+| `og:url` 与分享卡片链接 | 每个页面的 `<head>` |
+| 中英版本的 `hreflang` 互链 | 文章页 `<head>` |
+| `sitemap-index.xml` 里的全部 URL | `dist/sitemap-index.xml` |
+| RSS 里的文章链接 | `dist/rss.xml`、`rss-zh.xml`、`rss-en.xml` |
+| `robots.txt` 的 `Sitemap:` 行 | `src/pages/robots.txt.ts` 自动生成 |
+
+> **设错的后果**：搜索引擎会把本站判定为那个错误域名的重复内容，你自己的域名将拿不到任何排名。这是复刻模板时危害最大、也最隐蔽的一处。
+
+**取值优先级（`astro.config.mjs`）：**
+
+1. `SITE_URL` —— 手动指定，优先级最高
+2. `URL` —— Netlify 自动注入的站点主地址，通常无需干预
+3. `http://localhost:4321` —— 本地开发兜底
+
+代码里会自动去掉结尾斜杠，所以填 `https://example.com/` 也不会产生 `//`。
+
+**Netlify 上换域名：**
+
+1. 进入 Netlify → 你的站点 → **Site configuration → Environment variables**
+2. 新增一条：Key 填 `SITE_URL`，Value 填 `https://你的新域名`
+3. 回到 **Deploys**，点 **Trigger deploy → Deploy site** 重新构建
+
+不设也能自动用 Netlify 的站点地址，但绑定自定义域名后建议显式设一次，避免预览部署与主站混淆。
+
+**本地或其他平台：**
+
+```bash
+SITE_URL=https://你的域名 npm run build
+```
+
+**验证：** 构建后确认旧域名已消失：
+
+```bash
+grep -r "danarnoux.com" dist/sitemap-index.xml dist/rss.xml dist/robots.txt
+```
+
+没有输出即为正确。也可以直接看 `dist/index.html` 里的 `<link rel="canonical">`。
 
 ---
 
@@ -301,13 +347,13 @@ const title = 'hello';
 | 组件文件 | 作用 | 常见修改场景 |
 |---|---|---|
 | `Header.astro` | 顶部导航栏、主题切换 | 改导航外观、按钮 |
-| `Footer.astro` | 页脚版权 + Contact 按钮 | 改版权文字 |
+| `Footer.astro` | 页脚版权信息 | 改版权文字 |
 | `PostCard.astro` | 文章列表卡片 | 改列表封面/标题样式 |
 | `Pagination.astro` | 分页条 | 改分页样式 |
 | `TagBadges.astro` | 标签徽章 | 改标签颜色/大小 |
 | `Toc.astro` / `TocSidebar.astro` / `TocDrawer.astro` | 文章目录三件套 | 改目录样式 |
 | `Comment.astro` | 评论框（调后端 API） | 改评论区样式 |
-| `LoginModal.astro` / `SettingsModal.astro` / `ContactModal.astro` | 登录/设置/联系弹窗 | 改弹窗内容与样式 |
+| `LoginModal.astro` / `SettingsModal.astro` | 登录/设置弹窗 | 改弹窗内容与样式 |
 | `MeteorShower.astro` | 流星雨背景动画 | 调流星密度/高度 |
 | `GoldenSpiral.astro` | 金色螺旋背景 | 开关/改颜色 |
 | `TerminalCard.astro` / `TerminalQuote.astro` | 终端风格语录卡片 | 改终端外观 |

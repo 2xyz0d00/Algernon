@@ -147,7 +147,7 @@ frontmatter schema 关键字段：`title`、`description`、`pubDate`（必填�
 |---|---|---|
 | `BaseHead.astro` | 全站 `<head>`：元信息、字体、主题防闪白脚本、自定义光标脚本、渐入动画脚本、路由方向判断、Cloudflare Analytics | 全站行为的"总开关"，改动影响全站 |
 | `Header.astro` | 桌面导航、RSS 下拉菜单、主题切换、TOC 触发 | |
-| `Footer.astro` | 页脚版权 + Contact 按钮 + 挂载 `ContactModal` | 全站组件挂载点（音乐播放器等也可挂这） |
+| `Footer.astro` | 页脚版权信息 | 全站共用页脚 |
 | `MobileDrawer.astro` | 移动端抽屉导航（`md:hidden`），`--i` 变量实现逐条错峰入场 | 菜单数据来自 `navLinks.ts` |
 | `BaseHead` 系字体 | Inter/思源宋 `display=swap`；JetBrains Mono `display=optional`；Instrument Serif 仅子集化加载品牌字 | 防重排的刻意设计 |
 
@@ -166,7 +166,7 @@ frontmatter schema 关键字段：`title`、`description`、`pubDate`（必填�
 
 ### 用户系统
 
-`Comment.astro`（调后端评论 API）、`LoginModal.astro`（GitHub/邮箱登录）、`SettingsModal.astro`（用户设置）、`ContactModal.astro`（联系表单，挂 Footer，脚本里把 `openModal` 暴露为 `window.openContactModal`——Footer 的 `#contact-button` 直接调用该函数打开，不走自定义事件）。
+`Comment.astro`（调后端评论 API）、`LoginModal.astro`（GitHub/邮箱登录）、`SettingsModal.astro`（用户设置）。联系表单 `ContactModal.astro` 已移除。
 
 ### 装饰效果
 
@@ -223,7 +223,7 @@ npm run ci = build + Playwright e2e + npm audit
 2. **View Transitions 全局保留**：`BaseHead` 的 `<ClientRouter/>` 为总开关，其余路由仍享过渡；路由方向滑动（前进/后退）依赖 `BaseHead` 内 `NAV_ORDER` 表（`{ '': 0, blog: 1, tags: 2, links: 3, about: 4 }`），**新增顶级页面需登记**。
 3. **代码块防重排**：禁 `max-content`、`line-height: 1.6`、禁连字、容器级横向溢出。
 4. **字体按角色分流**：正文 `swap`（可接受替换闪烁）、代码 `optional`（宁可不用也不闪）、品牌字子集化到 "Dan's Blog" 数个字形（约几 KB）。
-5. **TOC 重绑定**：客户端路由切换后脚本在 `astro:page-load` / `astro:after-swap` 重新挂载。**本项目所有新增全局交互脚本都应遵循此模式**（参考 MusicPlayer、ContactModal 的实现）。
+5. **TOC 重绑定**：客户端路由切换后脚本在 `astro:page-load` / `astro:after-swap` 重新挂载。**本项目所有新增全局交互脚本都应遵循此模式**（参考 LoginModal、SettingsModal 的实现）。
 6. **全局事件解耦**：跨组件交互（如 About 页按钮 → Footer 弹窗）用 `CustomEvent` 广播，不直接 import。
 7. **主题防闪白**：`BaseHead` 主题脚本 `is:inline` 且必须先于首帧执行，勿挪动/异步化。
 

@@ -48,6 +48,9 @@ export function getToken(): string | null {
 export async function getUser(): Promise<User | null> {
 	const token = getToken();
 	if (!token) return null;
+	// No backend configured — skip the request instead of hitting /api/me on this
+	// static host and logging a 404 on every visit. 未配置后端时直接返回，避免向静态站点请求 /api/me 留下 404。
+	if (!API_BASE) return null;
 
 	try {
 		const response = await fetch(`${API_BASE}/api/me`, {
@@ -125,37 +128,6 @@ export async function sendEmailLogin(email: string, turnstileToken?: string): Pr
 
 		return { ok: true };
 	} catch (error) {
-		return { ok: false, error: 'Network error' };
-	}
-}
-
-/**
- * Send contact message
- * 发送联系表单消息
- */
-export async function sendContactMessage(
-	name: string,
-	email: string,
-	message: string,
-	turnstileToken?: string
-): Promise<{ ok: boolean; error?: string }> {
-	try {
-		const response = await fetch(`${API_BASE}/api/contact`, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-			},
-			body: JSON.stringify({ name, email, message, turnstileToken }),
-		});
-
-		const data = await response.json();
-
-		if (!response.ok) {
-			return { ok: false, error: data.error ?? 'Failed to send message' };
-		}
-
-		return { ok: true };
-	} catch {
 		return { ok: false, error: 'Network error' };
 	}
 }
