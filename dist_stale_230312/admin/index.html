@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata 全局元数据 --><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <!-- Keep View Transitions globally enabled so only targeted links/routes opt out when needed. 全局启用 View Transitions，仅让需要确定性渲染的特定链接/路由退出。 --> <meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CYDbzu1r.js"></script> <!-- Favicon set generated from the original avatar (scripts/generate-brand-assets.mjs). 这套 favicon 由原始头像生成（见 scripts/generate-brand-assets.mjs）。 --> <link rel="icon" type="image/x-icon" href="/image/favicon.ico"> <link rel="shortcut icon" href="/image/favicon.ico"> <link rel="icon" type="image/png" sizes="32x32" href="/image/favicon-32.png"> <link rel="icon" type="image/svg+xml" href="/favicon.svg"> <link rel="apple-touch-icon" sizes="180x180" href="/image/apple-touch-icon.png"> <link rel="sitemap" href="/sitemap-index.xml"> <link rel="alternate" type="application/rss+xml" title="Algernon's Blog" href="/rss.xml"> <meta name="generator" content="Astro v7.3.5"> <!-- Font preconnect 字体预连接 --> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <style>
+	{`
+		@font-face {
+			font-family: "Alibaba PuHuiTi";
+			src: url('${BASE}fonts/AlibabaPuHuiTi-3-55-RegularL3.woff2') format('woff2');
+			font-weight: 400;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "Alibaba PuHuiTi";
+			src: url('${BASE}fonts/AlibabaPuHuiTi-3-75-SemiBold.woff2') format('woff2');
+			font-weight: 600;
+			font-style: normal;
+			font-display: swap;
+		}
+	`}
+</style> <!-- 界面/正文字体优先保证尽快绘制，以减少用户感知到的加载延迟。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap"> <!-- 品牌字标字体，仅按 "Algernon's Blog" 实际用到的字符做子集化（体积约几 KB）。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&text=Algernon%27s%20Blog%E2%80%99&display=swap"> <!-- 代码字体设为可选加载，以避免大段代码块在首次绘制后因字体度量变化而重排（闪烁/跳动）。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=optional"> <!-- Canonical URL 规范化链接（canonical） --> <link rel="canonical" href="https://danarnoux.com/admin/">   <!-- Primary Meta Tags 主要 meta 标签 --> <title>404 - Admin Not Found | Dan&#39;s Blog</title> <meta name="title" content="404 - Admin Not Found | Dan's Blog"> <meta name="description" content="This page does not exist."> <meta name="google-site-verification" content="c9eLQFflOQPGAa5ykLn2PnyXDt5rup4VJNQe3P8hW7Y"> <!-- Open Graph / Facebook / Discord 分享卡片元数据 --> <meta property="og:type" content="website"> <meta property="og:site_name" content="Algernon's Blog"> <meta property="og:url" content="https://danarnoux.com/admin/"> <meta property="og:title" content="404 - Admin Not Found | Dan's Blog"> <meta property="og:description" content="This page does not exist."> <meta property="og:image" content="https://danarnoux.com/image/og-default.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta property="og:image:alt" content="Algernon's Blog — Research · Engineering · Notes"> <!-- Twitter Twitter 卡片元数据 --> <meta property="twitter:card" content="summary_large_image"> <meta property="twitter:url" content="https://danarnoux.com/admin/"> <meta property="twitter:title" content="404 - Admin Not Found | Dan's Blog"> <meta property="twitter:description" content="This page does not exist."> <meta property="twitter:image" content="https://danarnoux.com/image/og-default.png"> <!-- Browser chrome tinting; kept in sync with the user-chosen theme by script. 浏览器界面着色，由脚本与用户所选主题保持同步。 --> <meta name="theme-color" content="#fafafa"> <script>
+	(() => {
+		// Apply theme before hydration to avoid light/dark flash during initial paint. 在水合前应用主题，避免首屏绘制时出现明暗闪烁。
+		const storageKey = 'theme';
+		const root = document.documentElement;
+		const stored = localStorage.getItem(storageKey);
+		const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+		const theme = stored === 'dark' || stored === 'light' ? stored : systemPrefersDark ? 'dark' : 'light';
+		root.classList.toggle('dark', theme === 'dark');
+		root.dataset.theme = theme;
+
+		// Browser chrome color must follow the site theme (which can differ from
+		// the OS preference), so it is synced here and on every toggle. 浏览器界面色必须跟随站点主题（可能与系统偏好不同），因此在此处以及每次切换时同步。
+		window.__syncThemeColor = (isDark) => {
+			const meta = document.querySelector('meta[name="theme-color"]');
+			if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#fafafa');
+		};
+		window.__syncThemeColor(theme === 'dark');
+	})();
+</script> <script>(function(){const API_BASE = "https://api.danarnoux.com";
+const TOKEN_KEY = "blog_token";
+
+	// These legacy globals and imported clients share the same build-time configuration. 这些遗留全局变量与导入的客户端共享同一份构建期配置。
+	window.__API_BASE = API_BASE;
+	window.__TOKEN_KEY = TOKEN_KEY;
+})();</script> <script type="module" src="/_astro/BaseHead.astro_astro_type_script_index_0_lang.CgNlFJrE.js"></script> <script>
+	(function() {
+		window.__formatCompactViewCount = function(count) {
+			var v = Number(count);
+			if (!Number.isFinite(v) || v < 0) return '0';
+			if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+			return v.toLocaleString('en-US');
+		};
+		window.__formatFullViewCount = function(count) {
+			var v = Number(count);
+			if (!Number.isFinite(v) || v < 0) return '0 views';
+			return v.toLocaleString('en-US') + ' ' + (v === 1 ? 'view' : 'views');
+		};
+	})();
+</script> <script>
+	(() => {
+		// Run once per browsing session: re-executing would stack a second
+		// MutationObserver and duplicate pointer listeners on document. 每个浏览会话只执行一次：重复执行会再叠加一个 MutationObserver，并在 document 上产生重复的指针监听。
+		if (window.__cursorScriptInit) return;
+		window.__cursorScriptInit = true;
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+		if (prefersReducedMotion || !supportsFinePointer) return;
+
+		let cursorEl = null;
+		let currentX = window.innerWidth / 2;
+		let currentY = window.innerHeight / 2;
+		let targetX = currentX;
+		let targetY = currentY;
+		let currentState = 'default';
+		let isPressed = false;
+		let hasPointerPosition = false;
+
+		const TEXT_SELECTOR = [
+			'p',
+			'span',
+			'strong',
+			'em',
+			'blockquote',
+			'li',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'figcaption',
+			'td',
+			'th',
+			'summary',
+			'label',
+		].join(',');
+
+		const CLICKABLE_SELECTOR = [
+			'a',
+			'button',
+			'summary',
+			'label',
+			'input',
+			'textarea',
+			'select',
+			'[role="button"]',
+			'[role="tab"]',
+			'[data-auth-login]',
+			'.apple-float-chip',
+			'.icon-button',
+		].join(',');
+
+		const applyCursorSuppression = () => {
+			if (!document.documentElement.classList.contains('has-custom-cursor')) {
+				document.documentElement.classList.add('has-custom-cursor');
+			}
+			if (document.documentElement.style.cursor !== 'none') {
+				document.documentElement.style.cursor = 'none';
+			}
+			if (document.body && document.body.style.cursor !== 'none') {
+				document.body.style.cursor = 'none';
+			}
+		};
+
+		const ensureCursor = () => {
+			if (cursorEl?.isConnected) return cursorEl;
+			cursorEl = document.createElement('div');
+			cursorEl.className = 'app-cursor';
+			const target = document.body || document.documentElement;
+			target.appendChild(cursorEl);
+			applyCursorSuppression();
+			return cursorEl;
+		};
+
+		const renderCursor = () => {
+			const el = ensureCursor();
+			el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+		};
+
+		const updateCursorClasses = () => {
+			const el = ensureCursor();
+			el.classList.toggle('is-visible', hasPointerPosition);
+			el.classList.toggle('is-clickable', currentState === 'clickable');
+			el.classList.toggle('is-text', currentState === 'text');
+			el.classList.toggle('is-pressed', isPressed);
+		};
+
+		const isPointInsideRect = (x, y, rect) => {
+			return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+		};
+
+		const isTextHit = (target, x, y) => {
+			if (!(target instanceof Element)) return false;
+
+			const textElement = target.closest(TEXT_SELECTOR);
+			if (!textElement) return false;
+
+			if (document.caretPositionFromPoint) {
+				const caretPosition = document.caretPositionFromPoint(x, y);
+				const node = caretPosition?.offsetNode;
+				const parentElement = node?.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+				if (parentElement instanceof Element && parentElement.closest(TEXT_SELECTOR)) {
+					return true;
+				}
+			}
+
+			const range = document.createRange();
+			const walker = document.createTreeWalker(textElement, NodeFilter.SHOW_TEXT, {
+				acceptNode(node) {
+					return node.textContent?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+				},
+			});
+
+			let textNode = walker.nextNode();
+			while (textNode) {
+				range.selectNodeContents(textNode);
+				const rects = range.getClientRects();
+				for (const rect of rects) {
+					if (isPointInsideRect(x, y, rect)) {
+						return true;
+					}
+				}
+				textNode = walker.nextNode();
+			}
+
+			return false;
+		};
+
+		const setStateFromTarget = (target, x = targetX, y = targetY) => {
+			if (!(target instanceof Element)) {
+				currentState = 'default';
+				updateCursorClasses();
+				return;
+			}
+
+			if (target.closest(CLICKABLE_SELECTOR)) {
+				currentState = 'clickable';
+			} else if (isTextHit(target, x, y)) {
+				currentState = 'text';
+			} else {
+				currentState = 'default';
+			}
+			updateCursorClasses();
+		};
+
+		const initCursor = () => {
+			applyCursorSuppression();
+			ensureCursor();
+			updateCursorClasses();
+			renderCursor();
+		};
+
+		document.addEventListener('pointermove', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			targetX = event.clientX;
+			targetY = event.clientY;
+			currentX = targetX;
+			currentY = targetY;
+			hasPointerPosition = true;
+			initCursor();
+			setStateFromTarget(event.target, event.clientX, event.clientY);
+		}, { passive: true });
+
+		document.addEventListener('pointerdown', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			isPressed = true;
+			updateCursorClasses();
+		}, { passive: true });
+
+		document.addEventListener('pointerup', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			isPressed = false;
+			updateCursorClasses();
+		}, { passive: true });
+
+		document.addEventListener('pointerover', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			setStateFromTarget(event.target, targetX, targetY);
+		}, { passive: true });
+
+		document.addEventListener('pointerleave', () => {
+			if (!cursorEl) return;
+			hasPointerPosition = false;
+			cursorEl.classList.remove('is-visible');
+		});
+
+		window.addEventListener('blur', () => {
+			if (!cursorEl) return;
+			hasPointerPosition = false;
+			cursorEl.classList.remove('is-visible');
+		});
+
+		window.addEventListener('focus', () => {
+			if (!cursorEl) return;
+			applyCursorSuppression();
+			updateCursorClasses();
+		});
+
+		document.addEventListener('astro:after-swap', () => {
+			applyCursorSuppression();
+			requestAnimationFrame(applyCursorSuppression);
+			initCursor();
+		});
+
+		document.addEventListener('astro:page-load', () => {
+			applyCursorSuppression();
+			requestAnimationFrame(applyCursorSuppression);
+			initCursor();
+		});
+
+		document.addEventListener('visibilitychange', () => {
+			if (document.visibilityState === 'visible') {
+				applyCursorSuppression();
+			}
+		});
+
+		const cursorObserver = new MutationObserver(() => {
+			applyCursorSuppression();
+		});
+
+		cursorObserver.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['class', 'style'],
+		});
+
+		if (document.body) {
+			cursorObserver.observe(document.body, {
+				attributes: true,
+				attributeFilter: ['style', 'class'],
+			});
+		} else {
+			document.addEventListener('DOMContentLoaded', () => {
+				applyCursorSuppression();
+				if (!document.body) return;
+				cursorObserver.observe(document.body, {
+					attributes: true,
+					attributeFilter: ['style', 'class'],
+				});
+			}, { once: true });
+		}
+
+		initCursor();
+	})();
+</script> <script>
+	(() => {
+		/*
+		 * Polish-layer interactions shared by every page:
+		 * 1. scroll-triggered reveal for [data-reveal] elements
+		 * 2. pointer-tracking spotlight position for .card-spotlight elements
+		 * Both are progressive enhancements: without JS (or with reduced motion)
+		 * content stays fully visible and cards simply skip the glow.
+		 * Guarded so re-execution never duplicates document-level listeners.
+		 * 全站共用的打磨层交互：1）对 [data-reveal] 元素做滚动渐入；2）为 .card-spotlight 元素跟踪指针位置生成聚光灯。两者都是渐进增强：没有 JS 或开启减少动效时内容完整可见，卡片只是不显示光晕。已加守卫，重复执行不会产生重复的 document 级监听。
+		 */
+		if (window.__polishScriptInit) return;
+		window.__polishScriptInit = true;
+
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (!reducedMotion && 'IntersectionObserver' in window) {
+			document.documentElement.classList.add('js-reveal');
+
+			let observer = null;
+			const ensureObserver = () => {
+				if (observer) return observer;
+				observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							entry.target.classList.add('revealed');
+							observer.unobserve(entry.target);
+						}
+					},
+					{ rootMargin: '0px 0px -7% 0px', threshold: 0.06 }
+				);
+				return observer;
+			};
+
+			const scanReveals = () => {
+				// Route swaps can reset the <html> class attribute, so re-assert before scanning. 路由切换可能重置 <html> 的 class 属性，因此扫描前需重新断言。
+				document.documentElement.classList.add('js-reveal');
+				const io = ensureObserver();
+				const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+				document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => {
+					// Reveal anything already in (or above) the viewport right away, so
+					// content never stays hidden if the IntersectionObserver callback is
+					// throttled (e.g. background tabs). Below-the-fold elements still
+					// animate in on scroll via the observer. 立即显示已在视口内（或其上方）的元素，这样即使 IntersectionObserver 回调被节流（例如后台标签页），内容也不会一直隐藏；首屏以下的元素仍由观察器在滚动时渐入。
+					const rect = el.getBoundingClientRect();
+					if (rect.top < vh * 0.95 && rect.bottom > -1) {
+						el.classList.add('revealed');
+					} else {
+						io.observe(el);
+					}
+				});
+			};
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', scanReveals, { once: true });
+			} else {
+				scanReveals();
+			}
+			document.addEventListener('astro:page-load', scanReveals);
+			document.addEventListener('astro:after-swap', scanReveals);
+		}
+
+		// Directional page transitions: slide left/right based on nav order.
+		// The data attribute is consumed by ::view-transition CSS in global.css. 方向性页面转场：按导航顺序左右滑动；该 data 属性由 global.css 中的 ::view-transition CSS 消费。
+		{
+			const NAV_ORDER = { '': 0, blog: 1, tags: 2, links: 3, about: 4 };
+			const segmentFor = (url) => {
+				const parts = url.pathname.split('/').filter(Boolean).filter((p) => p !== 'DansBlog');
+				return parts[0] || '';
+			};
+
+			document.addEventListener('astro:before-preparation', (event) => {
+				const root = document.documentElement;
+				delete root.dataset.navDir;
+				try {
+					const fromIdx = NAV_ORDER[segmentFor(event.from)];
+					const toIdx = NAV_ORDER[segmentFor(event.to)];
+					if (fromIdx === undefined || toIdx === undefined || fromIdx === toIdx) return;
+					root.dataset.navDir = toIdx > fromIdx ? 'forward' : 'back';
+				} catch {}
+			});
+		}
+
+		if (window.matchMedia('(pointer: fine)').matches) {
+			let rafId = 0;
+			let lastEvent = null;
+
+			const applySpotlight = () => {
+				rafId = 0;
+				const event = lastEvent;
+				if (!event) return;
+				const card = event.target instanceof Element ? event.target.closest('.card-spotlight') : null;
+				if (!card) return;
+				const rect = card.getBoundingClientRect();
+				card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+				card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+			};
+
+			document.addEventListener(
+				'pointermove',
+				(event) => {
+					if (event.pointerType && event.pointerType !== 'mouse') return;
+					lastEvent = event;
+					if (!rafId) rafId = requestAnimationFrame(applySpotlight);
+				},
+				{ passive: true }
+			);
+		}
+	})();
+</script> <meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/_astro/BaseHead.BdoIpa94.css"></head> <body></body> </html>

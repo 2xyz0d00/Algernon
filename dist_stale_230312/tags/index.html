@@ -1,0 +1,1101 @@
+<!DOCTYPE html><html lang="en"> <head><!-- Global Metadata 全局元数据 --><meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <!-- Keep View Transitions globally enabled so only targeted links/routes opt out when needed. 全局启用 View Transitions，仅让需要确定性渲染的特定链接/路由退出。 --> <meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CYDbzu1r.js"></script> <!-- Favicon set generated from the original avatar (scripts/generate-brand-assets.mjs). 这套 favicon 由原始头像生成（见 scripts/generate-brand-assets.mjs）。 --> <link rel="icon" type="image/x-icon" href="/image/favicon.ico"> <link rel="shortcut icon" href="/image/favicon.ico"> <link rel="icon" type="image/png" sizes="32x32" href="/image/favicon-32.png"> <link rel="icon" type="image/svg+xml" href="/favicon.svg"> <link rel="apple-touch-icon" sizes="180x180" href="/image/apple-touch-icon.png"> <link rel="sitemap" href="/sitemap-index.xml"> <link rel="alternate" type="application/rss+xml" title="Algernon's Blog" href="/rss.xml"> <meta name="generator" content="Astro v7.3.5"> <!-- Font preconnect 字体预连接 --> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <style>
+	{`
+		@font-face {
+			font-family: "Alibaba PuHuiTi";
+			src: url('${BASE}fonts/AlibabaPuHuiTi-3-55-RegularL3.woff2') format('woff2');
+			font-weight: 400;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "Alibaba PuHuiTi";
+			src: url('${BASE}fonts/AlibabaPuHuiTi-3-75-SemiBold.woff2') format('woff2');
+			font-weight: 600;
+			font-style: normal;
+			font-display: swap;
+		}
+	`}
+</style> <!-- 界面/正文字体优先保证尽快绘制，以减少用户感知到的加载延迟。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap"> <!-- 品牌字标字体，仅按 "Algernon's Blog" 实际用到的字符做子集化（体积约几 KB）。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&text=Algernon%27s%20Blog%E2%80%99&display=swap"> <!-- 代码字体设为可选加载，以避免大段代码块在首次绘制后因字体度量变化而重排（闪烁/跳动）。 --> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=optional"> <!-- Canonical URL 规范化链接（canonical） --> <link rel="canonical" href="https://danarnoux.com/tags/">   <!-- Primary Meta Tags 主要 meta 标签 --> <title>Browse All Tags | Algernon&#39;s Blog - Find Articles by Topic</title> <meta name="title" content="Browse All Tags | Algernon's Blog - Find Articles by Topic"> <meta name="description" content="Browse all topics covered in this blog. Find articles by tags including programming, Cloudflare, SEO, and technical guides."> <meta name="google-site-verification" content="c9eLQFflOQPGAa5ykLn2PnyXDt5rup4VJNQe3P8hW7Y"> <!-- Open Graph / Facebook / Discord 分享卡片元数据 --> <meta property="og:type" content="website"> <meta property="og:site_name" content="Algernon's Blog"> <meta property="og:url" content="https://danarnoux.com/tags/"> <meta property="og:title" content="Browse All Tags | Algernon's Blog - Find Articles by Topic"> <meta property="og:description" content="Browse all topics covered in this blog. Find articles by tags including programming, Cloudflare, SEO, and technical guides."> <meta property="og:image" content="https://danarnoux.com/image/og-default.png"> <meta property="og:image:width" content="1200"> <meta property="og:image:height" content="630"> <meta property="og:image:alt" content="Algernon's Blog — Research · Engineering · Notes"> <!-- Twitter Twitter 卡片元数据 --> <meta property="twitter:card" content="summary_large_image"> <meta property="twitter:url" content="https://danarnoux.com/tags/"> <meta property="twitter:title" content="Browse All Tags | Algernon's Blog - Find Articles by Topic"> <meta property="twitter:description" content="Browse all topics covered in this blog. Find articles by tags including programming, Cloudflare, SEO, and technical guides."> <meta property="twitter:image" content="https://danarnoux.com/image/og-default.png"> <!-- Browser chrome tinting; kept in sync with the user-chosen theme by script. 浏览器界面着色，由脚本与用户所选主题保持同步。 --> <meta name="theme-color" content="#fafafa"> <script>
+	(() => {
+		// Apply theme before hydration to avoid light/dark flash during initial paint. 在水合前应用主题，避免首屏绘制时出现明暗闪烁。
+		const storageKey = 'theme';
+		const root = document.documentElement;
+		const stored = localStorage.getItem(storageKey);
+		const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+		const theme = stored === 'dark' || stored === 'light' ? stored : systemPrefersDark ? 'dark' : 'light';
+		root.classList.toggle('dark', theme === 'dark');
+		root.dataset.theme = theme;
+
+		// Browser chrome color must follow the site theme (which can differ from
+		// the OS preference), so it is synced here and on every toggle. 浏览器界面色必须跟随站点主题（可能与系统偏好不同），因此在此处以及每次切换时同步。
+		window.__syncThemeColor = (isDark) => {
+			const meta = document.querySelector('meta[name="theme-color"]');
+			if (meta) meta.setAttribute('content', isDark ? '#09090b' : '#fafafa');
+		};
+		window.__syncThemeColor(theme === 'dark');
+	})();
+</script> <script>(function(){const API_BASE = "https://api.danarnoux.com";
+const TOKEN_KEY = "blog_token";
+
+	// These legacy globals and imported clients share the same build-time configuration. 这些遗留全局变量与导入的客户端共享同一份构建期配置。
+	window.__API_BASE = API_BASE;
+	window.__TOKEN_KEY = TOKEN_KEY;
+})();</script> <script type="module" src="/_astro/BaseHead.astro_astro_type_script_index_0_lang.CgNlFJrE.js"></script> <script>
+	(function() {
+		window.__formatCompactViewCount = function(count) {
+			var v = Number(count);
+			if (!Number.isFinite(v) || v < 0) return '0';
+			if (v >= 1000) return (v / 1000).toFixed(v >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k';
+			return v.toLocaleString('en-US');
+		};
+		window.__formatFullViewCount = function(count) {
+			var v = Number(count);
+			if (!Number.isFinite(v) || v < 0) return '0 views';
+			return v.toLocaleString('en-US') + ' ' + (v === 1 ? 'view' : 'views');
+		};
+	})();
+</script> <script>
+	(() => {
+		// Run once per browsing session: re-executing would stack a second
+		// MutationObserver and duplicate pointer listeners on document. 每个浏览会话只执行一次：重复执行会再叠加一个 MutationObserver，并在 document 上产生重复的指针监听。
+		if (window.__cursorScriptInit) return;
+		window.__cursorScriptInit = true;
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
+		if (prefersReducedMotion || !supportsFinePointer) return;
+
+		let cursorEl = null;
+		let currentX = window.innerWidth / 2;
+		let currentY = window.innerHeight / 2;
+		let targetX = currentX;
+		let targetY = currentY;
+		let currentState = 'default';
+		let isPressed = false;
+		let hasPointerPosition = false;
+
+		const TEXT_SELECTOR = [
+			'p',
+			'span',
+			'strong',
+			'em',
+			'blockquote',
+			'li',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'figcaption',
+			'td',
+			'th',
+			'summary',
+			'label',
+		].join(',');
+
+		const CLICKABLE_SELECTOR = [
+			'a',
+			'button',
+			'summary',
+			'label',
+			'input',
+			'textarea',
+			'select',
+			'[role="button"]',
+			'[role="tab"]',
+			'[data-auth-login]',
+			'.apple-float-chip',
+			'.icon-button',
+		].join(',');
+
+		const applyCursorSuppression = () => {
+			if (!document.documentElement.classList.contains('has-custom-cursor')) {
+				document.documentElement.classList.add('has-custom-cursor');
+			}
+			if (document.documentElement.style.cursor !== 'none') {
+				document.documentElement.style.cursor = 'none';
+			}
+			if (document.body && document.body.style.cursor !== 'none') {
+				document.body.style.cursor = 'none';
+			}
+		};
+
+		const ensureCursor = () => {
+			if (cursorEl?.isConnected) return cursorEl;
+			cursorEl = document.createElement('div');
+			cursorEl.className = 'app-cursor';
+			const target = document.body || document.documentElement;
+			target.appendChild(cursorEl);
+			applyCursorSuppression();
+			return cursorEl;
+		};
+
+		const renderCursor = () => {
+			const el = ensureCursor();
+			el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+		};
+
+		const updateCursorClasses = () => {
+			const el = ensureCursor();
+			el.classList.toggle('is-visible', hasPointerPosition);
+			el.classList.toggle('is-clickable', currentState === 'clickable');
+			el.classList.toggle('is-text', currentState === 'text');
+			el.classList.toggle('is-pressed', isPressed);
+		};
+
+		const isPointInsideRect = (x, y, rect) => {
+			return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+		};
+
+		const isTextHit = (target, x, y) => {
+			if (!(target instanceof Element)) return false;
+
+			const textElement = target.closest(TEXT_SELECTOR);
+			if (!textElement) return false;
+
+			if (document.caretPositionFromPoint) {
+				const caretPosition = document.caretPositionFromPoint(x, y);
+				const node = caretPosition?.offsetNode;
+				const parentElement = node?.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+				if (parentElement instanceof Element && parentElement.closest(TEXT_SELECTOR)) {
+					return true;
+				}
+			}
+
+			const range = document.createRange();
+			const walker = document.createTreeWalker(textElement, NodeFilter.SHOW_TEXT, {
+				acceptNode(node) {
+					return node.textContent?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+				},
+			});
+
+			let textNode = walker.nextNode();
+			while (textNode) {
+				range.selectNodeContents(textNode);
+				const rects = range.getClientRects();
+				for (const rect of rects) {
+					if (isPointInsideRect(x, y, rect)) {
+						return true;
+					}
+				}
+				textNode = walker.nextNode();
+			}
+
+			return false;
+		};
+
+		const setStateFromTarget = (target, x = targetX, y = targetY) => {
+			if (!(target instanceof Element)) {
+				currentState = 'default';
+				updateCursorClasses();
+				return;
+			}
+
+			if (target.closest(CLICKABLE_SELECTOR)) {
+				currentState = 'clickable';
+			} else if (isTextHit(target, x, y)) {
+				currentState = 'text';
+			} else {
+				currentState = 'default';
+			}
+			updateCursorClasses();
+		};
+
+		const initCursor = () => {
+			applyCursorSuppression();
+			ensureCursor();
+			updateCursorClasses();
+			renderCursor();
+		};
+
+		document.addEventListener('pointermove', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			targetX = event.clientX;
+			targetY = event.clientY;
+			currentX = targetX;
+			currentY = targetY;
+			hasPointerPosition = true;
+			initCursor();
+			setStateFromTarget(event.target, event.clientX, event.clientY);
+		}, { passive: true });
+
+		document.addEventListener('pointerdown', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			isPressed = true;
+			updateCursorClasses();
+		}, { passive: true });
+
+		document.addEventListener('pointerup', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			isPressed = false;
+			updateCursorClasses();
+		}, { passive: true });
+
+		document.addEventListener('pointerover', (event) => {
+			if (event.pointerType && event.pointerType !== 'mouse') return;
+			setStateFromTarget(event.target, targetX, targetY);
+		}, { passive: true });
+
+		document.addEventListener('pointerleave', () => {
+			if (!cursorEl) return;
+			hasPointerPosition = false;
+			cursorEl.classList.remove('is-visible');
+		});
+
+		window.addEventListener('blur', () => {
+			if (!cursorEl) return;
+			hasPointerPosition = false;
+			cursorEl.classList.remove('is-visible');
+		});
+
+		window.addEventListener('focus', () => {
+			if (!cursorEl) return;
+			applyCursorSuppression();
+			updateCursorClasses();
+		});
+
+		document.addEventListener('astro:after-swap', () => {
+			applyCursorSuppression();
+			requestAnimationFrame(applyCursorSuppression);
+			initCursor();
+		});
+
+		document.addEventListener('astro:page-load', () => {
+			applyCursorSuppression();
+			requestAnimationFrame(applyCursorSuppression);
+			initCursor();
+		});
+
+		document.addEventListener('visibilitychange', () => {
+			if (document.visibilityState === 'visible') {
+				applyCursorSuppression();
+			}
+		});
+
+		const cursorObserver = new MutationObserver(() => {
+			applyCursorSuppression();
+		});
+
+		cursorObserver.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['class', 'style'],
+		});
+
+		if (document.body) {
+			cursorObserver.observe(document.body, {
+				attributes: true,
+				attributeFilter: ['style', 'class'],
+			});
+		} else {
+			document.addEventListener('DOMContentLoaded', () => {
+				applyCursorSuppression();
+				if (!document.body) return;
+				cursorObserver.observe(document.body, {
+					attributes: true,
+					attributeFilter: ['style', 'class'],
+				});
+			}, { once: true });
+		}
+
+		initCursor();
+	})();
+</script> <script>
+	(() => {
+		/*
+		 * Polish-layer interactions shared by every page:
+		 * 1. scroll-triggered reveal for [data-reveal] elements
+		 * 2. pointer-tracking spotlight position for .card-spotlight elements
+		 * Both are progressive enhancements: without JS (or with reduced motion)
+		 * content stays fully visible and cards simply skip the glow.
+		 * Guarded so re-execution never duplicates document-level listeners.
+		 * 全站共用的打磨层交互：1）对 [data-reveal] 元素做滚动渐入；2）为 .card-spotlight 元素跟踪指针位置生成聚光灯。两者都是渐进增强：没有 JS 或开启减少动效时内容完整可见，卡片只是不显示光晕。已加守卫，重复执行不会产生重复的 document 级监听。
+		 */
+		if (window.__polishScriptInit) return;
+		window.__polishScriptInit = true;
+
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (!reducedMotion && 'IntersectionObserver' in window) {
+			document.documentElement.classList.add('js-reveal');
+
+			let observer = null;
+			const ensureObserver = () => {
+				if (observer) return observer;
+				observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							entry.target.classList.add('revealed');
+							observer.unobserve(entry.target);
+						}
+					},
+					{ rootMargin: '0px 0px -7% 0px', threshold: 0.06 }
+				);
+				return observer;
+			};
+
+			const scanReveals = () => {
+				// Route swaps can reset the <html> class attribute, so re-assert before scanning. 路由切换可能重置 <html> 的 class 属性，因此扫描前需重新断言。
+				document.documentElement.classList.add('js-reveal');
+				const io = ensureObserver();
+				const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+				document.querySelectorAll('[data-reveal]:not(.revealed)').forEach((el) => {
+					// Reveal anything already in (or above) the viewport right away, so
+					// content never stays hidden if the IntersectionObserver callback is
+					// throttled (e.g. background tabs). Below-the-fold elements still
+					// animate in on scroll via the observer. 立即显示已在视口内（或其上方）的元素，这样即使 IntersectionObserver 回调被节流（例如后台标签页），内容也不会一直隐藏；首屏以下的元素仍由观察器在滚动时渐入。
+					const rect = el.getBoundingClientRect();
+					if (rect.top < vh * 0.95 && rect.bottom > -1) {
+						el.classList.add('revealed');
+					} else {
+						io.observe(el);
+					}
+				});
+			};
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', scanReveals, { once: true });
+			} else {
+				scanReveals();
+			}
+			document.addEventListener('astro:page-load', scanReveals);
+			document.addEventListener('astro:after-swap', scanReveals);
+		}
+
+		// Directional page transitions: slide left/right based on nav order.
+		// The data attribute is consumed by ::view-transition CSS in global.css. 方向性页面转场：按导航顺序左右滑动；该 data 属性由 global.css 中的 ::view-transition CSS 消费。
+		{
+			const NAV_ORDER = { '': 0, blog: 1, tags: 2, links: 3, about: 4 };
+			const segmentFor = (url) => {
+				const parts = url.pathname.split('/').filter(Boolean).filter((p) => p !== 'DansBlog');
+				return parts[0] || '';
+			};
+
+			document.addEventListener('astro:before-preparation', (event) => {
+				const root = document.documentElement;
+				delete root.dataset.navDir;
+				try {
+					const fromIdx = NAV_ORDER[segmentFor(event.from)];
+					const toIdx = NAV_ORDER[segmentFor(event.to)];
+					if (fromIdx === undefined || toIdx === undefined || fromIdx === toIdx) return;
+					root.dataset.navDir = toIdx > fromIdx ? 'forward' : 'back';
+				} catch {}
+			});
+		}
+
+		if (window.matchMedia('(pointer: fine)').matches) {
+			let rafId = 0;
+			let lastEvent = null;
+
+			const applySpotlight = () => {
+				rafId = 0;
+				const event = lastEvent;
+				if (!event) return;
+				const card = event.target instanceof Element ? event.target.closest('.card-spotlight') : null;
+				if (!card) return;
+				const rect = card.getBoundingClientRect();
+				card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+				card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+			};
+
+			document.addEventListener(
+				'pointermove',
+				(event) => {
+					if (event.pointerType && event.pointerType !== 'mouse') return;
+					lastEvent = event;
+					if (!rafId) rafId = requestAnimationFrame(applySpotlight);
+				},
+				{ passive: true }
+			);
+		}
+	})();
+</script> <link rel="stylesheet" href="/_astro/BaseHead.BdoIpa94.css"><style>.meteor-layer[data-astro-cid-zdg6etzx]{z-index:-1;pointer-events:none;position:fixed;top:0;left:0;right:0;-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}.meteor-layer[data-astro-cid-zdg6etzx] canvas[data-astro-cid-zdg6etzx]{width:100%;height:100%;display:block}
+@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),[data-astro-transition-scope]{animation:none!important}}.header-toolbar-group{backdrop-filter:blur(14px);background:#ffffffb8;border:1px solid #e4e4e7c7;border-radius:1rem;align-items:center;gap:.375rem;height:2.5rem;padding:.25rem;box-shadow:0 10px 28px #0f172a14}html.dark .header-toolbar-group{background:#18181bb8;border-color:#3f3f46cc;box-shadow:0 10px 26px #00000038}.header-toolbar-button,.header-toolbar-icon{color:#52525b;backdrop-filter:blur(10px);background:#ffffffb3;border:1px solid #e4e4e7bf;border-radius:.9rem;transition:transform .18s cubic-bezier(.22,1,.36,1),background-color .18s,border-color .18s,color .18s,box-shadow .18s;box-shadow:0 6px 16px #0f172a0a}html.dark .header-toolbar-button,html.dark .header-toolbar-icon{color:#d4d4d8;background:#27272ab3;border-color:#3f3f46d6;box-shadow:0 8px 18px #00000029}.header-toolbar-button:hover,.header-toolbar-icon:hover{color:#18181b;background:#fffffff5;border-color:#d4d4d8fa;transform:translateY(-1px);box-shadow:0 10px 22px #0f172a1a}html.dark .header-toolbar-button:hover,html.dark .header-toolbar-icon:hover{color:#fafafa;background:#3f3f46f5;border-color:#71717a;box-shadow:0 10px 22px #0000003d}.header-toolbar-button:active,.header-toolbar-icon:active{transform:scale(.97)}.header-toolbar-icon{width:2rem;height:2rem}#mobile-drawer [data-drawer-link]{opacity:0;transform:translate(-7px)}#mobile-drawer.translate-x-0 [data-drawer-link]{opacity:1;transition:opacity .3s,transform .32s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0) * 45ms);transform:none}#mobile-drawer .drawer-link:active{transform:scale(.985)}@media (prefers-reduced-motion:reduce){#mobile-drawer [data-drawer-link]{opacity:1!important;transition:none!important;transform:none!important}}
+</style><style>[data-astro-transition-scope="astro-tzfgdhgu-1"] { view-transition-name: page-main; }@layer astro { ::view-transition-old(page-main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(page-main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(page-main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(page-main) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-tzfgdhgu-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-tzfgdhgu-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-tzfgdhgu-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-tzfgdhgu-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-tzfgdhgu-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-tzfgdhgu-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-tzfgdhgu-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-tzfgdhgu-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-q2pqyajc-2"] { view-transition-name: page-title; }@layer astro { ::view-transition-old(page-title) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(page-title) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(page-title) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(page-title) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-q2pqyajc-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-q2pqyajc-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-q2pqyajc-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-q2pqyajc-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-q2pqyajc-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-q2pqyajc-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-q2pqyajc-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-q2pqyajc-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body> <div class="meteor-layer" data-meteor-layer data-density="0.5" style="height: 42vh" aria-hidden="true" data-astro-cid-zdg6etzx> <canvas data-astro-cid-zdg6etzx></canvas> </div>  <script>
+	(() => {
+		const initMeteors = () => {
+			const layer = document.querySelector('[data-meteor-layer]');
+			if (!layer || layer.dataset.bound === 'true') return;
+			layer.dataset.bound = 'true';
+
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+			const canvas = layer.querySelector('canvas');
+			const ctx = canvas?.getContext('2d');
+			if (!ctx) return;
+
+			const density = Math.max(0.1, Number(layer.dataset.density) || 1);
+			// Concurrent cap scales with density so dense showers feel genuinely busy. 并发上限随密度缩放，让高密度流星雨真正显得繁忙。
+			const maxMeteors = Math.max(4, Math.round(8 * density));
+
+			let width = 0;
+			let height = 0;
+
+			const resize = () => {
+				const dpr = Math.min(window.devicePixelRatio || 1, 2);
+				const rect = layer.getBoundingClientRect();
+				width = rect.width;
+				height = rect.height;
+				canvas.width = Math.max(1, Math.round(width * dpr));
+				canvas.height = Math.max(1, Math.round(height * dpr));
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			};
+
+			const meteors = [];
+
+			const spawn = () => {
+				const angle = Math.PI / 2 + (Math.random() * 0.5 - 0.1); // mostly downward, leaning left 主要向下，略偏左
+				const trail = 5 + Math.floor(Math.random() * 4);
+				const jitter = [];
+				for (let i = 0; i < trail; i++) {
+					jitter.push({ x: (Math.random() - 0.5) * 3.2, y: (Math.random() - 0.5) * 3.2 });
+				}
+				meteors.push({
+					x: width * (0.04 + Math.random() * 0.92),
+					y: -24,
+					dx: Math.cos(angle),
+					dy: Math.sin(angle),
+					speed: 150 + Math.random() * 210, // px per second 像素/秒
+					trail,
+					jitter,
+					spacing: 9 + Math.random() * 5,
+					size: 1.7 + Math.random() * 1.2,
+					blue: Math.random() < 0.12,
+					fadeAt: height * (0.45 + Math.random() * 0.45),
+					alpha: 1,
+				});
+			};
+
+			let lastTime = 0;
+			let spawnTimer = 0;
+			let nextSpawn = 400;
+			let rafId = 0;
+			let running = false;
+
+			const step = (now) => {
+				const dt = Math.min((now - lastTime) / 1000, 0.05);
+				lastTime = now;
+
+				spawnTimer += dt * 1000;
+				if (spawnTimer >= nextSpawn) {
+					spawnTimer = 0;
+					nextSpawn = (380 + Math.random() * 1100) / density;
+					if (meteors.length < maxMeteors) spawn();
+				}
+
+				const dark = document.documentElement.classList.contains('dark');
+				const goldRgb = dark ? '226, 190, 110' : '170, 118, 32';
+				const blueRgb = dark ? '147, 197, 253' : '59, 130, 246';
+
+				ctx.clearRect(0, 0, width, height);
+
+				for (let m = meteors.length - 1; m >= 0; m--) {
+					const meteor = meteors[m];
+					meteor.x += meteor.dx * meteor.speed * dt;
+					meteor.y += meteor.dy * meteor.speed * dt;
+					if (meteor.y > meteor.fadeAt) meteor.alpha -= dt * 2.4;
+					if (meteor.alpha <= 0 || meteor.y - meteor.trail * meteor.spacing > height + 30) {
+						meteors.splice(m, 1);
+						continue;
+					}
+
+					const rgb = meteor.blue ? blueRgb : goldRgb;
+					for (let i = 0; i < meteor.trail; i++) {
+						const px = meteor.x - meteor.dx * meteor.spacing * i + meteor.jitter[i].x;
+						const py = meteor.y - meteor.dy * meteor.spacing * i + meteor.jitter[i].y;
+						const falloff = Math.pow(0.74, i);
+						const alpha = meteor.alpha * 0.62 * falloff;
+						const radius = meteor.size * (i === 0 ? 1.18 : Math.pow(0.88, i));
+						if (alpha < 0.015 || py < -10) continue;
+						ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+						ctx.beginPath();
+						ctx.arc(px, py, radius, 0, Math.PI * 2);
+						ctx.fill();
+						// Soft halo on the head dot only. 仅在头部圆点上加柔和光晕。
+						if (i === 0) {
+							ctx.fillStyle = `rgba(${rgb}, ${alpha * 0.22})`;
+							ctx.beginPath();
+							ctx.arc(px, py, radius * 2.6, 0, Math.PI * 2);
+							ctx.fill();
+						}
+					}
+				}
+
+				rafId = requestAnimationFrame(step);
+			};
+
+			let destroyed = false;
+			const start = () => {
+				if (running || destroyed) return;
+				running = true;
+				lastTime = performance.now();
+				rafId = requestAnimationFrame(step);
+			};
+			const stop = () => {
+				running = false;
+				if (rafId) cancelAnimationFrame(rafId);
+				rafId = 0;
+			};
+
+			let resizeRaf = 0;
+			const onVisibility = () => {
+				if (document.hidden) stop();
+				else start();
+			};
+			const onResize = () => {
+				if (resizeRaf) return;
+				resizeRaf = requestAnimationFrame(() => {
+					resizeRaf = 0;
+					resize();
+				});
+			};
+
+			// Full teardown so route swaps and tab switches can never revive a
+			// loop that draws to a detached canvas. 彻底销毁实例，确保路由切换与标签页切换都不会复活一个向已脱离文档的 canvas 绘制的循环。
+			const destroy = () => {
+				destroyed = true;
+				stop();
+				if (resizeRaf) cancelAnimationFrame(resizeRaf);
+				resizeRaf = 0;
+				document.removeEventListener('visibilitychange', onVisibility);
+				window.removeEventListener('resize', onResize);
+				document.removeEventListener('astro:before-swap', destroy);
+			};
+
+			// Replace any instance left over from a previous route. 替换上一次路由遗留的实例。
+			if (typeof window.__meteorDestroy === 'function') window.__meteorDestroy();
+			window.__meteorDestroy = destroy;
+
+			resize();
+			start();
+			document.addEventListener('visibilitychange', onVisibility);
+			window.addEventListener('resize', onResize);
+			document.addEventListener('astro:before-swap', destroy);
+		};
+
+		// Keep exactly one document-level page-load hook no matter how many times
+		// this inline script re-executes across View Transition navigations. 无论这段内联脚本在 View Transition 导航中重复执行多少次，document 级的 page-load 钩子始终只保留一个。
+		window.__meteorInit = initMeteors;
+		if (!window.__meteorPageLoadBound) {
+			window.__meteorPageLoadBound = true;
+			document.addEventListener('astro:page-load', () => {
+				if (typeof window.__meteorInit === 'function') window.__meteorInit();
+			});
+		}
+		initMeteors();
+	})();
+</script> <header class="site-header sticky top-0 z-50 border-b border-zinc-200/70 bg-zinc-50/72 backdrop-blur-xl transition-colors duration-200 dark:border-zinc-800/80 dark:bg-zinc-950/72"> <nav class="page-shell flex h-16 items-center justify-between gap-4"> <div class="flex items-center gap-6"> <!-- Stable trigger ID consumed by MobileDrawer script. 供 MobileDrawer 脚本消费的稳定触发 ID。 --><button type="button" id="mobile-menu-button" class="header-toolbar-button inline-flex items-center gap-2 px-3 py-2 text-sm font-medium md:hidden" aria-controls="mobile-drawer" aria-expanded="false"> <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"> <path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13a1.5 1.5 0 1 1 0 3h-13A1.5 1.5 0 0 1 4 6.5Zm0 5.5a1.5 1.5 0 0 1 1.5-1.5h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 4 12Zm1.5 4a1.5 1.5 0 1 0 0 3h13a1.5 1.5 0 0 0 0-3h-13Z"></path> </svg> <span>Menu</span> </button> <!-- TOC drawer binds to this trigger and only renders on mobile. TOC 抽屉绑定此触发器，且仅在移动端渲染。 -->  <a href="/" class="group hidden no-underline md:inline" aria-label="Algernon's Blog"> <span class="brand-wordmark inline-flex items-center gap-1.5 rounded-full border border-zinc-200/75 bg-white/70 px-3 py-1.5 text-zinc-800 shadow-[0_8px_20px_rgba(15,23,42,0.04)] backdrop-blur-md transition-all duration-200 group-hover:border-zinc-300/95 group-hover:bg-white/92 group-hover:text-zinc-950 dark:border-zinc-700/75 dark:bg-zinc-900/68 dark:text-zinc-100 dark:shadow-[0_8px_18px_rgba(0,0,0,0.16)] dark:group-hover:border-zinc-500/95 dark:group-hover:bg-zinc-800/92"> <svg class="brand-mark h-[1.2em] -ml-0.5" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <linearGradient id="brand-mark-gold" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#b47e24"></stop> <stop offset="0.55" stop-color="#e2be6e"></stop> <stop offset="1" stop-color="#966616"></stop> </linearGradient> <linearGradient id="brand-mark-gold-dark" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#fad68c"></stop> <stop offset="0.55" stop-color="#cda048"></stop> <stop offset="1" stop-color="#ffe8b3"></stop> </linearGradient> </defs> <path class="brand-mark-path" d="M 40 12 C 33 32, 31 56, 33 74 C 34 80, 39 81.5, 41.5 76 C 46 57, 46 32, 44 16 C 43.5 11, 48 9, 54 11.5 C 76 19, 90 42, 81 63 C 74 77, 58 83, 47 79 C 52 82, 62 84, 74 80 C 88 75, 100 74, 110 70" stroke="url(#brand-mark-gold)"></path> </svg> <span class="text-[1.06rem] leading-none">Algernon<span class="brand-apostrophe">&rsquo;</span>s</span> <span class="text-[1.06rem] italic leading-none text-zinc-500 transition-colors duration-200 group-hover:text-zinc-700 dark:text-zinc-400 dark:group-hover:text-zinc-200">Blog</span> </span> </a> <div class="hidden items-center gap-1 text-sm md:flex"> <a href="/" class="nav-item apple-float-chip group relative rounded-xl px-3 py-2 font-sans text-zinc-600 no-underline dark:text-zinc-300"> <span class="nav-item-label apple-float-label relative z-[1] inline-block">Home</span> </a><a href="/blog/" class="nav-item apple-float-chip group relative rounded-xl px-3 py-2 font-sans text-zinc-600 no-underline dark:text-zinc-300"> <span class="nav-item-label apple-float-label relative z-[1] inline-block">Blog</span> </a><a href="/tags/" class="nav-item apple-float-chip group relative rounded-xl px-3 py-2 font-sans text-zinc-600 no-underline dark:text-zinc-300 nav-item-active bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"> <span class="nav-item-label apple-float-label relative z-[1] inline-block">Tags</span> </a><a href="/links/" class="nav-item apple-float-chip group relative rounded-xl px-3 py-2 font-sans text-zinc-600 no-underline dark:text-zinc-300"> <span class="nav-item-label apple-float-label relative z-[1] inline-block">Links</span> </a><a href="/about/" class="nav-item apple-float-chip group relative rounded-xl px-3 py-2 font-sans text-zinc-600 no-underline dark:text-zinc-300"> <span class="nav-item-label apple-float-label relative z-[1] inline-block">About</span> </a> </div> </div> <div class="flex items-center gap-2"> <!-- RSS Dropdown RSS 下拉菜单 --><div class="relative" id="rss-dropdown"> <button type="button" id="rss-button" class="header-toolbar-icon icon-button inline-flex items-center justify-center" aria-label="RSS Feed" aria-expanded="false" aria-haspopup="true"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"> <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path> </svg> </button> <div id="rss-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-36 rounded-xl border border-zinc-200/80 bg-white/92 py-1.5 shadow-[0_18px_40px_rgba(15,23,42,0.14)] dark:border-zinc-700/80 dark:bg-zinc-900/92" role="menu"> <a href="/rss.xml" class="flex items-center gap-2 px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-zinc-800" role="menuitem"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path> </svg>
+All Posts
+</a> <a href="/rss-zh.xml" class="flex items-center gap-2 px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-zinc-800" role="menuitem"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path> </svg>
+中文
+</a> <a href="/rss-en.xml" class="flex items-center gap-2 px-3 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-zinc-800" role="menuitem"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path> </svg>
+English
+</a> </div> </div> <a href="https://github.com/2xyz0d00/Firefly" target="_blank" rel="noreferrer" aria-label="DanArnoux Blog Repository"> <img src="https://img.danarnoux.com/misc/DanArnoux.webp" alt="Dan Arnoux avatar" class="h-9 w-9 rounded-full border border-zinc-200/80 object-cover shadow-[0_6px_18px_rgba(15,23,42,0.08)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-zinc-300 hover:shadow-[0_10px_22px_rgba(15,23,42,0.12)] active:scale-95 dark:border-zinc-700/80 dark:shadow-[0_8px_18px_rgba(0,0,0,0.18)] dark:hover:border-zinc-500"> </a> <div class="header-toolbar-group hidden md:inline-flex"> <a href="https://github.com/2xyz0d00" target="_blank" rel="noreferrer" class="header-toolbar-icon icon-button inline-flex items-center justify-center" aria-label="GitHub"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.523 2 12 2z"></path> </svg> <span class="sr-only">GitHub</span> </a> <button type="button" id="theme-toggle" class="header-toolbar-icon icon-button inline-flex items-center justify-center" aria-label="Toggle theme"> <svg data-theme-icon="sun" viewBox="0 0 24 24" class="h-5 w-5 fill-current transition-transform duration-300" aria-hidden="true"> <path d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-5a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM7 12a1 1 0 0 1-1 1H5a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.7-5.3a1 1 0 0 1 0 1.4L16 8.8a1 1 0 1 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm-7.3 7.3a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm7.3 2.1a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 1.4-1.4l.7.7ZM9.4 8.8A1 1 0 0 1 8 8.8l-.7-.7a1 1 0 1 1 1.4-1.4l.7.7a1 1 0 0 1 0 1.4ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"></path> </svg> <span class="sr-only">Toggle theme</span> </button> <!-- Login button (shown when not logged in) 登录按钮（未登录时显示） --> <button type="button" id="auth-button" class="header-toolbar-button hidden h-9 items-center justify-center px-3 text-sm font-medium" data-auth-login>
+Login
+</button> </div> <a href="https://github.com/2xyz0d00" target="_blank" rel="noreferrer" class="header-toolbar-icon icon-button inline-flex items-center justify-center md:hidden" aria-label="GitHub"> <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.523 2 12 2z"></path> </svg> <span class="sr-only">GitHub</span> </a> <button type="button" id="theme-toggle-mobile" class="header-toolbar-icon icon-button inline-flex items-center justify-center md:hidden" aria-label="Toggle theme"> <svg data-theme-icon="sun" viewBox="0 0 24 24" class="h-5 w-5 fill-current transition-transform duration-300" aria-hidden="true"> <path d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm8-5a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM7 12a1 1 0 0 1-1 1H5a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm9.7-5.3a1 1 0 0 1 0 1.4L16 8.8a1 1 0 1 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm-7.3 7.3a1 1 0 0 1 0 1.4l-.7.7a1 1 0 0 1-1.4-1.4l.7-.7a1 1 0 0 1 1.4 0Zm7.3 2.1a1 1 0 0 1-1.4 1.4l-.7-.7a1 1 0 0 1 1.4-1.4l.7.7ZM9.4 8.8A1 1 0 0 1 8 8.8l-.7-.7a1 1 0 1 1 1.4-1.4l.7.7a1 1 0 0 1 0 1.4ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"></path> </svg> <span class="sr-only">Toggle theme</span> </button> <!-- User dropdown (shown when logged in) 用户下拉菜单（已登录时显示） --> <div id="user-dropdown" class="relative hidden" data-auth-user> <button type="button" id="user-dropdown-button" class="flex items-center gap-2 rounded-full border border-zinc-200/85 bg-white/82 p-0.5 shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:bg-white/95 hover:shadow-[0_12px_26px_rgba(15,23,42,0.12)] dark:border-zinc-700/85 dark:bg-zinc-900/80 dark:shadow-[0_8px_18px_rgba(0,0,0,0.18)] dark:hover:border-zinc-500 dark:hover:bg-zinc-800/95" aria-expanded="false" aria-haspopup="true"> <img id="user-avatar" src="https://img.danarnoux.com/misc/DanArnoux.webp" alt="User avatar" class="h-8 w-8 rounded-full object-cover"> </button> <div id="user-dropdown-menu" class="absolute right-0 mt-2 w-56 rounded-2xl border border-zinc-200/80 bg-white/92 py-1.5 shadow-[0_18px_40px_rgba(15,23,42,0.14)] opacity-0 invisible transition-all duration-200 dark:border-zinc-700/80 dark:bg-zinc-900/92" role="menu"> <!-- Header: avatar + username + subtitle 头部：头像 + 用户名 + 副标题 --><div class="border-b border-zinc-200/80 px-3 py-3 dark:border-zinc-700/80"> <div class="flex items-center gap-3"> <img id="dropdown-user-avatar" src="https://img.danarnoux.com/misc/DanArnoux.webp" alt="User avatar" class="h-10 w-10 rounded-full object-cover"> <div class="min-w-0"> <p id="user-name" class="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">User</p> <p class="text-xs text-zinc-500 dark:text-zinc-400">Manage your account</p> </div> </div> </div> <!-- Settings button 设置按钮 --> <button type="button" id="settings-button" class="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-zinc-700 transition-colors hover:bg-zinc-100/90 dark:text-zinc-300 dark:hover:bg-zinc-800" role="menuitem"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path> <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path> </svg>
+Settings
+</button> <!-- Footer: Logout 底部：退出登录 --> <div class="mt-1 border-t border-zinc-200/80 pb-1 pt-1 dark:border-zinc-700/80"> <button type="button" id="logout-button" class="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-red-600 transition-colors hover:bg-zinc-100/90 dark:text-red-400 dark:hover:bg-zinc-800" role="menuitem"> <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path> <polyline points="16,17 21,12 16,7"></polyline> <line x1="21" y1="12" x2="9" y2="12"></line> </svg>
+Logout
+</button> </div> </div> </div> </div> </nav> </header> <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> <div id="login-modal" class="fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity duration-200 ease-out" aria-hidden="true"> <div class="modal-content mx-4 w-[360px] rounded-[1.4rem] border border-zinc-200/85 bg-white/94 p-6 shadow-[0_28px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-200 ease-out dark:border-zinc-800/85 dark:bg-zinc-900/94 scale-95 opacity-0" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" id="login-modal-content"> <h2 id="login-modal-title" class="mb-6 text-center text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+Login
+</h2> <a href="https://api.danarnoux.com/api/auth/github/start" class="flex w-full items-center justify-center gap-3 rounded-xl bg-zinc-950 px-4 py-3 text-base font-medium text-white no-underline shadow-[0_14px_28px_rgba(24,24,27,0.16)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:scale-[1.01] active:translate-y-0 active:scale-[0.99] dark:bg-white dark:text-zinc-900 dark:shadow-[0_14px_30px_rgba(255,255,255,0.08)]"> <span class="inline-flex items-center gap-3"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.523 2 12 2z"></path> </svg> <span>Login with GitHub</span> </span> </a> <div class="my-4 flex items-center gap-3 text-sm"> <span class="h-px flex-1 bg-zinc-200/85 dark:bg-zinc-700/85"></span> <span class="shrink-0 bg-transparent px-0.5 text-[12px] font-medium tracking-[0.08em] text-zinc-400 dark:text-zinc-500">or</span> <span class="h-px flex-1 bg-zinc-200/85 dark:bg-zinc-700/85"></span> </div> <form id="email-login-form" class="space-y-3" method="post"> <input type="email" id="email-login-input" name="email" placeholder="Your email address" required class="w-full rounded-lg border border-zinc-200 px-4 py-3 text-zinc-900 placeholder-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder-zinc-500"> <div class="cf-turnstile" data-sitekey="0x4AAAAAACuzV-RCNNfHJxdF"></div> <button type="submit" id="email-login-submit" class="apple-float-chip flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-white/80 px-4 py-3 text-base font-medium text-zinc-700 shadow-[0_12px_24px_rgba(15,23,42,0.05)] transition dark:border-zinc-700/90 dark:bg-zinc-900/70 dark:text-zinc-300"> <span class="apple-float-label"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path> <polyline points="22,6 12,13 2,6"></polyline> </svg> <span>Send Login Link</span> </span> </button> </form> <div id="email-login-success" class="hidden text-center"> <div class="mb-2 flex justify-center"> <svg class="h-12 w-12 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path> <polyline points="22 4 12 14.01 9 11.01"></polyline> </svg> </div> <p class="text-zinc-700 dark:text-zinc-300">Check your email for the login link!</p> </div> <button type="button" id="login-modal-close" class="apple-float-chip mt-4 w-full rounded-xl border border-zinc-200/85 bg-white/72 px-4 py-2.5 text-zinc-600 shadow-[0_10px_20px_rgba(15,23,42,0.04)] transition dark:border-zinc-700/85 dark:bg-zinc-900/62 dark:text-zinc-300"> <span class="apple-float-label justify-center">Cancel</span> </button> </div> </div><script type="module" src="/_astro/LoginModal.astro_astro_type_script_index_0_lang.B8ZCF12g.js"></script> <div id="settings-modal" class="fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity duration-200 ease-out" aria-hidden="true"> <div class="modal-content mx-4 w-[380px] rounded-[1.4rem] border border-zinc-200/85 bg-white/94 p-6 shadow-[0_28px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-200 ease-out dark:border-zinc-800/85 dark:bg-zinc-900/94 scale-95 opacity-0" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" id="settings-modal-content"> <div class="flex items-center justify-between mb-6"> <h2 id="settings-modal-title" class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+Settings
+</h2> <button type="button" id="settings-modal-close" class="p-1 rounded-lg text-zinc-500 hover:text-zinc-700 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-200 dark:hover:bg-zinc-800 transition-colors"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="flex flex-col items-center py-4"> <span class="inline-flex rounded-full bg-gradient-to-br from-[rgb(226,190,110)] to-[rgb(180,126,36)] p-[3px] shadow-[0_10px_28px_rgba(180,126,36,0.28)]"> <img id="settings-avatar" src="https://img.danarnoux.com/misc/DanArnoux.webp" alt="User avatar" class="h-20 w-20 rounded-full border-2 border-white object-cover dark:border-zinc-900"> </span> <h3 id="settings-username" class="mt-3.5 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+User
+</h3> <p id="settings-login" class="text-sm text-zinc-500 dark:text-zinc-400">
+@login
+</p> </div> <div class="space-y-4"> <a id="settings-admin-link" href="/admin/" style="display: none" class="flex items-center gap-2 rounded-xl border border-zinc-200 p-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"> <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"> <path fill-rule="evenodd" d="M5.5 2a.5.5 0 0 1 5.5.5h4a.5.5 0 0 1 .5.5v4H15a.5.5 0 0 1 0 1h-3.5v3.5a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5V8H5a.5.5 0 0 1 0-1h3.5V2.5A.5.5 0 0 1 5.5 2Z" clip-rule="evenodd"></path> </svg>
+Admin Dashboard
+</a> <div class="rounded-2xl border border-zinc-200/80 bg-white/50 p-4 dark:border-zinc-800/80 dark:bg-zinc-950/30"> <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Avatar URL</p> <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Paste an image URL. We display avatars as a centered 1:1 crop automatically.</p> <input id="settings-avatar-url" type="url" placeholder="https://example.com/avatar.png" class="field-input mt-3"> </div> <div class="rounded-2xl border border-zinc-200/80 bg-white/50 p-4 dark:border-zinc-800/80 dark:bg-zinc-950/30"> <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Username</p> <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Display name shown on your comments. 2-30 characters. Will be reviewed by AI.</p> <input id="settings-username-input" type="text" placeholder="Your username" minlength="2" maxlength="30" class="field-input mt-3"> </div> <p id="settings-status" class="min-h-[1.25rem] text-sm text-zinc-500 dark:text-zinc-400"></p> <div class="flex gap-3"> <button type="button" id="settings-save" class="flex-1 rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_rgba(24,24,27,0.16)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-zinc-700 active:translate-y-0 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
+Save
+</button> <button type="button" id="settings-reset" class="apple-float-chip rounded-xl border border-zinc-200/85 bg-white/72 px-4 py-2.5 text-sm font-medium text-zinc-600 shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition dark:border-zinc-700/85 dark:bg-zinc-900/62 dark:text-zinc-300"> <span class="apple-float-label">Reset</span> </button> </div> </div> </div> </div><script type="module" src="/_astro/SettingsModal.astro_astro_type_script_index_0_lang.yhoCcwRJ.js"></script>  <script>
+	const initAuthButton = async () => {
+		const { storeTokenFromHash, getCurrentUser, getAuthToken, logout } = window.__auth || {};
+		if (!storeTokenFromHash || !getCurrentUser || !getAuthToken || !logout) {
+			setTimeout(initAuthButton, 100);
+			return;
+		}
+
+		const loginButton = document.getElementById('auth-button');
+		const userDropdown = document.getElementById('user-dropdown');
+		const userAvatar = document.getElementById('user-avatar');
+		const userName = document.getElementById('user-name');
+		const userDropdownButton = document.getElementById('user-dropdown-button');
+		const userDropdownMenu = document.getElementById('user-dropdown-menu');
+		const logoutButton = document.getElementById('logout-button');
+		const modal = document.getElementById('login-modal');
+		const modalClose = document.getElementById('login-modal-close');
+		const dropdownAvatar = document.getElementById('dropdown-user-avatar');
+		const settingsButton = document.getElementById('settings-button');
+		const fallbackAvatar = 'https://img.danarnoux.com/misc/DanArnoux.webp';
+
+		if (!loginButton || !userDropdown || !userDropdownButton || !userDropdownMenu || !logoutButton || !settingsButton) {
+			return;
+		}
+
+		const openModal = () => {
+			if (!modal) return;
+			requestAnimationFrame(() => {
+				modal.classList.remove('opacity-0', 'invisible');
+				modal.classList.add('opacity-100');
+				const content = modal.querySelector('.modal-content');
+				if (content) {
+					content.classList.remove('scale-95', 'opacity-0');
+					content.classList.add('scale-100', 'opacity-100');
+				}
+				modal.setAttribute('aria-hidden', 'false');
+			});
+		};
+
+		const closeModal = () => {
+			if (!modal) return;
+			modal.classList.remove('opacity-100');
+			modal.classList.add('opacity-0');
+			const content = modal.querySelector('.modal-content');
+			if (content) {
+				content.classList.remove('scale-100', 'opacity-100');
+				content.classList.add('scale-95', 'opacity-0');
+			}
+			setTimeout(() => modal.classList.add('invisible'), 200);
+			modal.setAttribute('aria-hidden', 'true');
+		};
+
+		const toggleDropdown = () => {
+			if (!userDropdownButton || !userDropdownMenu) return;
+			const isExpanded = userDropdownButton.getAttribute('aria-expanded') === 'true';
+			userDropdownButton.setAttribute('aria-expanded', String(!isExpanded));
+			if (isExpanded) {
+				userDropdownMenu.classList.add('opacity-0', 'invisible');
+				userDropdownMenu.classList.remove('opacity-100', 'visible');
+			} else {
+				userDropdownMenu.classList.remove('opacity-0', 'invisible');
+				userDropdownMenu.classList.add('opacity-100', 'visible');
+			}
+		};
+
+		const closeDropdown = () => {
+			if (!userDropdownButton || !userDropdownMenu) return;
+			userDropdownButton.setAttribute('aria-expanded', 'false');
+			userDropdownMenu.classList.add('opacity-0', 'invisible');
+			userDropdownMenu.classList.remove('opacity-100', 'visible');
+		};
+
+		const applyUserToUi = (user) => {
+			const nextAvatar = user?.avatar || fallbackAvatar;
+			const nextName = user?.username || 'User';
+			if (userAvatar) userAvatar.src = nextAvatar;
+			if (userName) userName.textContent = nextName;
+			if (dropdownAvatar) dropdownAvatar.src = nextAvatar;
+		};
+
+		const showLoginButton = () => {
+			loginButton.classList.remove('hidden');
+			loginButton.classList.add('inline-flex');
+			userDropdown.classList.add('hidden');
+			userDropdown.style.display = '';
+			closeDropdown();
+		};
+
+		const showUserDropdown = () => {
+			loginButton.classList.add('hidden');
+			loginButton.classList.remove('inline-flex');
+			userDropdown.classList.remove('hidden');
+			userDropdown.style.display = 'block';
+		};
+
+		if (userDropdown.dataset.authBound !== 'true') {
+			userDropdown.dataset.authBound = 'true';
+
+			window.addEventListener('blog:user-updated', (event) => {
+				const detail = event.detail ?? {};
+				applyUserToUi({
+					avatar: detail.avatarUrl,
+					username: detail.username,
+				});
+			});
+
+			userDropdownButton.addEventListener('click', (e) => {
+				e.stopPropagation();
+				toggleDropdown();
+			});
+
+			logoutButton.addEventListener('click', async () => {
+				closeDropdown();
+				await logout();
+				window.location.reload();
+			});
+
+			settingsButton.addEventListener('click', () => {
+				closeDropdown();
+				document.getElementById('settings-modal')?.dispatchEvent(new CustomEvent('open-settings'));
+			});
+
+			document.addEventListener('click', (e) => {
+				if (userDropdown && !userDropdown.contains(e.target)) closeDropdown();
+			});
+		}
+
+		modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+		modalClose?.addEventListener('click', closeModal);
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && modal && !modal.classList.contains('invisible')) closeModal();
+		});
+
+		try {
+			storeTokenFromHash();
+			const hasToken = Boolean(getAuthToken());
+
+			if (hasToken) {
+				showUserDropdown();
+				applyUserToUi({
+					avatar: userAvatar?.src || fallbackAvatar,
+					username: userName?.textContent || 'User',
+				});
+			}
+
+			const user = await getCurrentUser();
+
+			if (user) {
+				showUserDropdown();
+				applyUserToUi(user);
+			} else {
+				showLoginButton();
+			}
+		} catch (error) {
+			console.error('Auth error:', error);
+			showLoginButton();
+		}
+
+		if (loginButton.dataset.authBound !== 'true') {
+			loginButton.dataset.authBound = 'true';
+			loginButton.addEventListener('click', openModal);
+		}
+	};
+
+	initAuthButton();
+	document.addEventListener('astro:page-load', initAuthButton);
+
+	const initThemeToggle = () => {
+		const buttons = Array.from(document.querySelectorAll('[id="theme-toggle"], [id="theme-toggle-mobile"]'));
+		if (!buttons.length) return;
+
+		const root = document.documentElement;
+		const storageKey = 'theme';
+		const applyStoredTheme = () => {
+			const stored = localStorage.getItem(storageKey);
+			const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			const theme = stored === 'dark' || stored === 'light'
+				? stored
+				: (systemPrefersDark ? 'dark' : 'light');
+			root.classList.toggle('dark', theme === 'dark');
+			root.dataset.theme = theme;
+			// Route swaps restore the static head, so re-sync the browser chrome color. 路由切换会还原静态 head，因此需重新同步浏览器界面色。
+			if (typeof window.__syncThemeColor === 'function') window.__syncThemeColor(theme === 'dark');
+			return theme === 'dark';
+		};
+
+		const updateAria = () => {
+			const isDark = root.classList.contains('dark');
+			buttons.forEach((button) => {
+				button.setAttribute('aria-pressed', String(isDark));
+				const icon = button.querySelector('[data-theme-icon]');
+				if (icon) {
+					icon.classList.toggle('rotate-180', isDark);
+				}
+			});
+		};
+
+		buttons.forEach((button) => {
+			if (button.dataset.bound === 'true') return;
+			button.dataset.bound = 'true';
+			button.addEventListener('click', (event) => {
+				const applyTheme = () => {
+					const isDark = root.classList.toggle('dark');
+					root.dataset.theme = isDark ? 'dark' : 'light';
+					localStorage.setItem(storageKey, isDark ? 'dark' : 'light');
+					if (typeof window.__syncThemeColor === 'function') window.__syncThemeColor(isDark);
+					updateAria();
+				};
+
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (typeof document.startViewTransition !== 'function' || reducedMotion) {
+					applyTheme();
+					return;
+				}
+
+				// Expand the new theme as a circle from the click point for a tactile switch feel. 以点击点为圆心用圆形扩散展开新主题，带来更有触感的切换体验。
+				const rect = button.getBoundingClientRect();
+				const x = event.clientX || rect.left + rect.width / 2;
+				const y = event.clientY || rect.top + rect.height / 2;
+				const endRadius = Math.hypot(
+					Math.max(x, window.innerWidth - x),
+					Math.max(y, window.innerHeight - y)
+				);
+
+				root.classList.add('theme-vt');
+				const transition = document.startViewTransition(applyTheme);
+				transition.ready
+					.then(() => {
+						document.documentElement.animate(
+							{
+								clipPath: [
+									`circle(0px at ${x}px ${y}px)`,
+									`circle(${endRadius}px at ${x}px ${y}px)`,
+								],
+							},
+							{
+								duration: 500,
+								easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+								pseudoElement: '::view-transition-new(root)',
+							}
+						);
+					})
+					.catch(() => {});
+				transition.finished
+					.catch(() => {})
+					.finally(() => root.classList.remove('theme-vt'));
+			});
+		});
+
+		applyStoredTheme();
+		updateAria();
+	};
+
+	initThemeToggle();
+	// Rebind on client-side navigation because header can be re-rendered by View Transitions. 客户端导航时重新绑定，因为 Header 可能被 View Transitions 重新渲染。
+	document.addEventListener('astro:page-load', initThemeToggle);
+	document.addEventListener('astro:after-swap', initThemeToggle);
+
+	// RSS Dropdown RSS 下拉菜单
+	const initRssDropdown = () => {
+		const rssDropdown = document.getElementById('rss-dropdown');
+		const rssButton = document.getElementById('rss-button');
+		const rssMenu = document.getElementById('rss-menu');
+
+		if (!rssDropdown || !rssButton || !rssMenu) return;
+
+		// Prevent double binding 防止重复绑定
+		if (rssButton.dataset.rssBound === 'true') return;
+		rssButton.dataset.rssBound = 'true';
+
+		const toggleDropdown = (e) => {
+			e.stopPropagation();
+			const isExpanded = rssButton.getAttribute('aria-expanded') === 'true';
+			rssButton.setAttribute('aria-expanded', String(!isExpanded));
+			if (isExpanded) {
+				rssMenu.classList.add('hidden');
+			} else {
+				rssMenu.classList.remove('hidden');
+			}
+		};
+
+		const closeDropdown = () => {
+			rssButton.setAttribute('aria-expanded', 'false');
+			rssMenu.classList.add('hidden');
+		};
+
+		// Click to toggle on all devices (mobile-friendly) 在所有设备上点击切换（对移动端友好）
+		rssButton.addEventListener('click', toggleDropdown);
+
+		// Close when clicking outside 点击外部时关闭
+		document.addEventListener('click', (e) => {
+			if (!rssDropdown.contains(e.target)) {
+				closeDropdown();
+			}
+		});
+
+		// Close on Escape 按 Esc 关闭
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !rssMenu.classList.contains('hidden')) {
+				closeDropdown();
+			}
+		});
+	};
+
+	initRssDropdown();
+	document.addEventListener('astro:page-load', initRssDropdown);
+	document.addEventListener('astro:after-swap', initRssDropdown);
+</script> <div id="mobile-overlay" class="pointer-events-none fixed inset-0 z-[80] bg-black/40 opacity-0 transition-opacity duration-200 ease-out motion-reduce:transition-none md:hidden [will-change:opacity] hidden" aria-hidden="true"></div> <aside id="mobile-drawer" class="pointer-events-auto fixed left-0 top-0 z-[90] flex h-[100dvh] w-[88vw] max-w-sm -translate-x-full flex-col border-r border-zinc-200 bg-white/95 p-4 shadow-2xl backdrop-blur transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden dark:border-zinc-800 dark:bg-zinc-950/95 [will-change:transform] hidden" aria-label="Mobile navigation" aria-hidden="true"> <div class="mb-5 flex items-center justify-between border-b border-zinc-200/70 pb-4 dark:border-zinc-800/70"> <a href="/" data-drawer-link class="brand-wordmark m-0 inline-flex items-baseline gap-1 text-[1.35rem] leading-none text-zinc-900 no-underline dark:text-zinc-100"> <span>Algernon<span class="brand-apostrophe">&rsquo;</span>s</span> <span class="italic text-zinc-500 dark:text-zinc-400">Blog</span> </a> <button type="button" id="mobile-menu-close" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-zinc-100" aria-label="Close menu"> <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"> <path d="M6.7 5.3a1 1 0 0 0-1.4 1.4L10.6 12l-5.3 5.3a1 1 0 1 0 1.4 1.4l5.3-5.3 5.3 5.3a1 1 0 1 0 1.4-1.4L13.4 12l5.3-5.3a1 1 0 0 0-1.4-1.4L12 10.6 6.7 5.3Z"></path> </svg> </button> </div> <nav class="flex flex-col gap-1.5"> <a href="/" data-drawer-link style="--i: 0" class="drawer-link group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-[15px] font-medium no-underline transition-colors text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"> <span class="inline-flex items-center gap-2.5"> <span class="h-4 w-[3px] rounded-full transition-colors bg-transparent group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600" aria-hidden="true"></span> Home </span> <svg viewBox="0 0 20 20" class="h-4 w-4 transition-all text-zinc-400 opacity-0 group-hover:opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M7.5 5 12.5 10l-5 5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a><a href="/blog/" data-drawer-link style="--i: 1" class="drawer-link group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-[15px] font-medium no-underline transition-colors text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"> <span class="inline-flex items-center gap-2.5"> <span class="h-4 w-[3px] rounded-full transition-colors bg-transparent group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600" aria-hidden="true"></span> Blog </span> <svg viewBox="0 0 20 20" class="h-4 w-4 transition-all text-zinc-400 opacity-0 group-hover:opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M7.5 5 12.5 10l-5 5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a><a href="/tags/" data-drawer-link aria-current="page" style="--i: 2" class="drawer-link group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-[15px] font-medium no-underline transition-colors bg-[rgba(180,126,36,0.1)] text-zinc-900 dark:bg-[rgba(226,190,110,0.12)] dark:text-zinc-50"> <span class="inline-flex items-center gap-2.5"> <span class="h-4 w-[3px] rounded-full transition-colors bg-[rgb(180,126,36)] dark:bg-[rgb(226,190,110)]" aria-hidden="true"></span> Tags </span> <svg viewBox="0 0 20 20" class="h-4 w-4 transition-all text-[rgb(180,126,36)] opacity-90 dark:text-[rgb(226,190,110)]" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M7.5 5 12.5 10l-5 5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a><a href="/links/" data-drawer-link style="--i: 3" class="drawer-link group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-[15px] font-medium no-underline transition-colors text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"> <span class="inline-flex items-center gap-2.5"> <span class="h-4 w-[3px] rounded-full transition-colors bg-transparent group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600" aria-hidden="true"></span> Links </span> <svg viewBox="0 0 20 20" class="h-4 w-4 transition-all text-zinc-400 opacity-0 group-hover:opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M7.5 5 12.5 10l-5 5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a><a href="/about/" data-drawer-link style="--i: 4" class="drawer-link group flex items-center justify-between rounded-xl border border-transparent px-4 py-3.5 text-[15px] font-medium no-underline transition-colors text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"> <span class="inline-flex items-center gap-2.5"> <span class="h-4 w-[3px] rounded-full transition-colors bg-transparent group-hover:bg-zinc-300 dark:group-hover:bg-zinc-600" aria-hidden="true"></span> About </span> <svg viewBox="0 0 20 20" class="h-4 w-4 transition-all text-zinc-400 opacity-0 group-hover:opacity-70" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <path d="M7.5 5 12.5 10l-5 5" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </a> </nav> </aside>  <script>
+	const initMobileDrawer = () => {
+		const trigger = document.getElementById('mobile-menu-button');
+		const drawer = document.getElementById('mobile-drawer');
+		const overlay = document.getElementById('mobile-overlay');
+		const closeBtn = document.getElementById('mobile-menu-close');
+		// Avoid duplicate listeners after client-side route swaps. 客户端路由切换后避免重复监听。
+		if (!trigger || !drawer || !overlay || !closeBtn || trigger.dataset.drawerBound === 'true') return;
+		trigger.dataset.drawerBound = 'true';
+		const TRANSITION_MS = 220;
+		let closeTimer = null;
+
+		const forceClosedState = () => {
+			drawer.classList.add('-translate-x-full', 'hidden');
+			drawer.classList.remove('translate-x-0');
+			drawer.setAttribute('aria-hidden', 'true');
+			overlay.classList.add('opacity-0', 'pointer-events-none', 'hidden');
+			overlay.classList.remove('opacity-100', 'pointer-events-auto');
+			document.documentElement.classList.remove('overflow-hidden');
+			trigger.setAttribute('aria-expanded', 'false');
+		};
+
+		const setOpenVisualState = () => {
+			drawer.classList.remove('-translate-x-full');
+			drawer.classList.add('translate-x-0');
+			overlay.classList.remove('opacity-0', 'pointer-events-none');
+			overlay.classList.add('opacity-100', 'pointer-events-auto');
+		};
+
+		const closeDrawer = () => {
+			if (closeTimer) {
+				clearTimeout(closeTimer);
+				closeTimer = null;
+			}
+			trigger.setAttribute('aria-expanded', 'false');
+			drawer.setAttribute('aria-hidden', 'true');
+			drawer.classList.add('-translate-x-full');
+			drawer.classList.remove('translate-x-0');
+			overlay.classList.add('opacity-0', 'pointer-events-none');
+			overlay.classList.remove('opacity-100', 'pointer-events-auto');
+			document.documentElement.classList.remove('overflow-hidden');
+			closeTimer = window.setTimeout(() => {
+				drawer.classList.add('hidden');
+				overlay.classList.add('hidden');
+				closeTimer = null;
+			}, TRANSITION_MS);
+		};
+
+		const openDrawer = () => {
+			if (closeTimer) {
+				clearTimeout(closeTimer);
+				closeTimer = null;
+			}
+			trigger.setAttribute('aria-expanded', 'true');
+			drawer.setAttribute('aria-hidden', 'false');
+			drawer.classList.remove('hidden');
+			overlay.classList.remove('hidden');
+			document.documentElement.classList.add('overflow-hidden');
+			// Defer transform class toggle to next frame so transition runs reliably. 把 transform 类的切换推迟到下一帧，确保过渡动画可靠执行。
+			window.requestAnimationFrame(setOpenVisualState);
+		};
+
+		trigger.addEventListener('click', openDrawer);
+		closeBtn.addEventListener('click', closeDrawer);
+		overlay.addEventListener('click', closeDrawer);
+
+		const drawerLinks = drawer.querySelectorAll('[data-drawer-link]');
+		for (const link of drawerLinks) {
+			link.addEventListener('click', closeDrawer);
+		}
+
+		forceClosedState();
+	};
+
+	if (document.documentElement.dataset.drawerEscBound !== 'true') {
+		document.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape') return;
+			const trigger = document.getElementById('mobile-menu-button');
+			const drawer = document.getElementById('mobile-drawer');
+			const overlay = document.getElementById('mobile-overlay');
+			if (!trigger || !drawer || !overlay || trigger.getAttribute('aria-expanded') !== 'true') return;
+
+			trigger.setAttribute('aria-expanded', 'false');
+			drawer.setAttribute('aria-hidden', 'true');
+			drawer.classList.add('-translate-x-full');
+			drawer.classList.remove('translate-x-0');
+			overlay.classList.add('opacity-0', 'pointer-events-none');
+			overlay.classList.remove('opacity-100', 'pointer-events-auto');
+			document.documentElement.classList.remove('overflow-hidden');
+			window.setTimeout(() => {
+				drawer.classList.add('hidden');
+				overlay.classList.add('hidden');
+			}, 220);
+		});
+		// Bound once globally; avoids stacking ESC handlers across route transitions. 全局只绑定一次，避免路由切换时叠加多个 ESC 处理函数。
+		document.documentElement.dataset.drawerEscBound = 'true';
+	}
+
+	// Defensive: ensure scroll is unlocked when leaving page 防御性处理：离开页面时确保滚动锁定已解除。
+	window.addEventListener('pagehide', () => {
+		document.documentElement.classList.remove('overflow-hidden');
+	});
+
+	initMobileDrawer();
+	document.addEventListener('astro:page-load', initMobileDrawer);
+	document.addEventListener('astro:after-swap', initMobileDrawer);
+</script> <main data-astro-transition-scope="astro-tzfgdhgu-1" class="mx-auto max-w-3xl px-4 py-12"> <header class="section-enter"> <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4"> <div class="min-w-0"> <p class="mb-2.5 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-400 dark:text-zinc-500"> <span class="h-px w-8 bg-gradient-to-r from-[rgb(180,126,36)] to-transparent dark:from-[rgb(226,190,110)]"></span> Explore </p> <h1 data-astro-transition-scope="astro-q2pqyajc-2" class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[2.1rem] font-semibold leading-none tracking-tight text-zinc-900 dark:text-zinc-100 md:text-[2.85rem]"> <span class="font-sans">Browse</span> <span class="font-serif text-[0.96em] italic font-medium text-zinc-500 dark:text-zinc-400">Tags</span> </h1> <p class="mt-3 max-w-xl font-sans text-[15px] leading-7 text-zinc-500 dark:text-zinc-400">1 topics across 2 tagged entries — sized by how often each appears.</p> </div> <div class="shrink-0">  </div> </div>  </header> <div class="mt-9 flex flex-wrap items-center gap-2.5 text-[15px]"> <a href="/tags/e2e/" data-reveal style="--reveal-delay: 0ms; font-size: 1rem" class="apple-float-chip inline-flex items-center rounded-2xl border px-[0.9em] py-[0.45em] font-medium no-underline border-[rgba(180,126,36,0.42)] bg-[rgba(180,126,36,0.09)] text-zinc-800 dark:border-[rgba(226,190,110,0.4)] dark:bg-[rgba(226,190,110,0.11)] dark:text-zinc-50"> <span class="apple-float-label"> <span>E2E</span> <span class="ml-1.5 text-[0.72em] font-semibold text-zinc-400 dark:text-zinc-500">2</span> </span> </a> </div> </main> <footer class="mt-16 border-t border-zinc-200 py-8 transition-colors duration-200 dark:border-zinc-800"> <div class="page-shell flex flex-col items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400 md:flex-row"> <p class="m-0">
+&copy; 2026 Algernon. All rights reserved.
+</p> <button type="button" id="contact-button" class="apple-float-chip inline-flex items-center rounded-full border border-zinc-200/80 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-zinc-600 shadow-[0_10px_24px_rgba(15,23,42,0.04)] backdrop-blur-sm transition dark:border-zinc-700/80 dark:bg-zinc-950/55 dark:text-zinc-300"> <span class="apple-float-label"> <span>Contact</span> <svg viewBox="0 0 20 20" class="h-4 w-4 opacity-70" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"> <path d="M3.75 6.75h12.5" stroke-linecap="round"></path> <path d="M3.75 10h12.5" stroke-linecap="round"></path> <path d="M3.75 13.25h8.5" stroke-linecap="round"></path> </svg> </span> </button> </div> </footer> <div id="contact-modal" class="fixed inset-0 z-[100] invisible opacity-0 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity duration-200 ease-out" aria-hidden="true"> <div class="modal-content mx-4 w-[380px] rounded-[1.4rem] border border-zinc-200/85 bg-white/94 p-6 shadow-[0_28px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-200 ease-out dark:border-zinc-800/85 dark:bg-zinc-900/94 scale-95 opacity-0" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title"> <div class="mb-6 text-center"> <h2 id="contact-modal-title" class="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+Contact Me
+</h2> <span class="mx-auto mt-2 block h-px w-10 bg-gradient-to-r from-transparent via-[rgb(180,126,36)] to-transparent dark:via-[rgb(226,190,110)]"></span> </div> <form id="contact-form" class="space-y-3" method="post"> <input type="text" id="contact-name-input" name="name" placeholder="Your name" required class="field-input"> <input type="email" id="contact-email-input" name="email" placeholder="Your email address" required class="field-input"> <textarea id="contact-message-input" name="message" placeholder="Your message" required rows="4" class="field-input resize-none leading-6"></textarea> <p class="text-xs text-zinc-400 dark:text-zinc-500">Please ensure your message is constructive. All messages will be reviewed before being sent.</p> <div id="contact-turnstile-container" data-sitekey="0x4AAAAAACuzV-RCNNfHJxdF"></div> <button type="submit" id="contact-submit" class="apple-float-chip flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-white/80 px-4 py-3 text-base font-medium text-zinc-700 shadow-[0_12px_24px_rgba(15,23,42,0.05)] transition dark:border-zinc-700/90 dark:bg-zinc-900/70 dark:text-zinc-300"> <span class="apple-float-label"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path> </svg> <span>Send Message</span> </span> </button> </form> <div id="contact-success" class="hidden text-center"> <div class="mb-2 flex justify-center"> <svg class="h-12 w-12 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path> <polyline points="22 4 12 14.01 9 11.01"></polyline> </svg> </div> <p class="text-zinc-700 dark:text-zinc-300">Message sent! I'll get back to you soon.</p> </div> <button type="button" id="contact-modal-close" class="apple-float-chip mt-4 w-full rounded-xl border border-zinc-200/85 bg-white/72 px-4 py-2.5 text-zinc-600 shadow-[0_10px_20px_rgba(15,23,42,0.04)] transition dark:border-zinc-700/85 dark:bg-zinc-900/62 dark:text-zinc-300"> <span class="apple-float-label justify-center">Cancel</span> </button> </div> </div><script type="module" src="/_astro/ContactModal.astro_astro_type_script_index_0_lang.BENZNCS0.js"></script><script type="module">var e=()=>{let e=document.getElementById(`contact-button`);e&&e.addEventListener(`click`,()=>{window.openContactModal?.()})};e(),document.addEventListener(`astro:page-load`,e);</script> </body> </html>

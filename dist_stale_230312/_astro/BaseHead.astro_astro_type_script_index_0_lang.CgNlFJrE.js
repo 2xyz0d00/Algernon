@@ -1,0 +1,1 @@
+import{n as e,t}from"./config.BQ_LReMO.js";import{n,o as r,r as i,t as a}from"./auth.DNaFdp9L.js";window.__API_BASE=t,window.__TOKEN_KEY=e,window.__auth={storeTokenFromHash:r,getAuthToken:a,getCurrentUser:n,logout:i},r(),document.addEventListener(`astro:page-load`,r);

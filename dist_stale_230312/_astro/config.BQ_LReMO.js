@@ -1,0 +1,1 @@
+var e=`https://api.danarnoux.com`.replace(/\/+$/,``),t=`blog_token`;export{t as n,e as t};
