@@ -6,6 +6,7 @@ import MeteorShower from '../../components/MeteorShower.astro';
 import MobileDrawer from '../../components/MobileDrawer.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { SITE_TITLE } from '../../consts';
+import { blogLinks } from '../../data/blogLinks';
 import { links } from '../../data/links';
 
 const MAX_TAGS = 3;
@@ -34,12 +35,27 @@ const friendPagesFilled: FriendPageItem[][] = friendPages.map((items, pageIndex)
 	return [...items, ...placeholders];
 });
 const projectLinks = links.filter((item) => item.kind === 'project');
+const BLOG_PAGE_SIZE = 9;
+const blogPageCount = Math.max(1, Math.ceil(blogLinks.length / BLOG_PAGE_SIZE));
+const blogPages = Array.from({ length: blogPageCount }, (_, index) =>
+	blogLinks.slice(index * BLOG_PAGE_SIZE, (index + 1) * BLOG_PAGE_SIZE)
+);
+type BlogCard = (typeof blogLinks)[number];
+type BlogPageItem = BlogCard | { __placeholder: true; id: string };
+const blogPagesFilled: BlogPageItem[][] = blogPages.map((items, pageIndex) => {
+	const missing = Math.max(0, BLOG_PAGE_SIZE - items.length);
+	const placeholders: BlogPageItem[] = Array.from({ length: missing }, (_, itemIndex) => ({
+		__placeholder: true,
+		id: `blog-placeholder-${pageIndex}-${itemIndex}`,
+	}));
+	return [...items, ...placeholders];
+});
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`Friends & Projects | ${SITE_TITLE} - Curated Developer Resources`} description="A curated collection of friends, fellow developers, and interesting projects I recommend. Discover inspiring blogs and useful tools." />
+		<BaseHead title={`Friends, Projects & Blogs | ${SITE_TITLE} - Curated Developer Resources`} description="A curated collection of friends, fellow developers, interesting projects, and articles from other blogs I recommend." />
 	</head>
 	<body>
 		<MeteorShower density={0.5} heightVh={42} />
@@ -48,12 +64,135 @@ const projectLinks = links.filter((item) => item.kind === 'project');
 		<main class="mx-auto max-w-6xl px-4 py-12" transition:name="page-main" transition:animate="fade">
 			<PageHeading
 				eyebrow="Community"
-				title="Friends"
-				accent="& Projects"
+				title="Links"
 				subtitle="People whose work I follow, and a few tools worth keeping around."
 			/>
 
-			<section class="mt-8">
+			<section class="section-enter mt-8">
+				<div class="flex items-center justify-between gap-4">
+					<h2 class="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+						<span class="h-px w-6 bg-gradient-to-r from-[rgb(180,126,36)] to-transparent dark:from-[rgb(226,190,110)]"></span>
+						Blog
+					</h2>
+					{blogLinks.length > 0 && (
+						<div class="friends-pager inline-flex items-center gap-2 rounded-2xl border border-zinc-200/80 bg-white/80 p-1.5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/70">
+							<button
+								type="button"
+								class="friends-pager-button inline-flex h-10 min-w-[72px] items-center justify-center rounded-xl px-3.5 text-sm font-medium text-zinc-700 transition-all duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-zinc-100/85 hover:text-zinc-900 hover:shadow-sm dark:text-zinc-200 dark:hover:bg-zinc-800/85 is-hidden"
+								data-blog-prev
+								aria-label="Previous blog articles page"
+							>
+								Prev
+							</button>
+							<span class="friends-pager-status min-w-[56px] text-center text-sm font-medium text-zinc-500 dark:text-zinc-400" data-blog-pagination-status>1 / {blogPageCount}</span>
+							<button
+								type="button"
+								class="friends-pager-button inline-flex h-10 min-w-[72px] items-center justify-center rounded-xl px-3.5 text-sm font-medium text-zinc-700 transition-all duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-zinc-100/85 hover:text-zinc-900 hover:shadow-sm dark:text-zinc-200 dark:hover:bg-zinc-800/85"
+								data-blog-next
+								aria-label="Next blog articles page"
+							>
+								Next
+							</button>
+						</div>
+					)}
+				</div>
+				<p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Articles from other blogs that I'm reading and recommend.</p>
+				{blogLinks.length > 0 ? (
+					<div class="mt-4">
+						<div
+							class="grid grid-cols-1 gap-6 opacity-100 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] sm:grid-cols-2 lg:grid-cols-3"
+							data-blog-grid
+						>
+						</div>
+						<div class="hidden" data-blog-pages-store>
+							{
+								blogPagesFilled.map((pageItems, pageIndex) => (
+									<div data-blog-store-page={pageIndex}>
+										{
+											pageItems.map((item) => {
+												if ('__placeholder' in item) {
+													return (
+														<article
+															class="min-h-[210px] rounded-2xl border border-zinc-200 bg-white/90 p-5 opacity-0 pointer-events-none shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80"
+															aria-hidden="true"
+														/>
+													);
+												}
+
+												const tags = item.tags ?? [];
+												const visibleTags = tags.slice(0, MAX_TAGS);
+												const firstLetter = item.source.trim().charAt(0).toUpperCase() || 'B';
+												const avatarSrc = item.avatar
+													? item.avatar.startsWith('http://') || item.avatar.startsWith('https://')
+														? item.avatar
+														: withBase(item.avatar)
+													: null;
+
+												return (
+													<article class="card-spotlight group relative min-h-[210px] rounded-2xl border border-zinc-200 bg-white/90 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950/80 dark:hover:border-zinc-600">
+														<div class="flex items-start justify-between gap-3">
+															<div class="flex min-w-0 items-center gap-3">
+																{avatarSrc ? (
+																	<img
+																		src={avatarSrc}
+																		alt={`${item.source} avatar`}
+																		class="h-11 w-11 shrink-0 rounded-full border border-zinc-200 object-cover dark:border-zinc-700"
+																		loading="lazy"
+																	/>
+																) : (
+																	<span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-sm font-semibold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+																		{firstLetter}
+																	</span>
+																)}
+																<div class="min-w-0">
+																	<h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">{item.title}</h3>
+																	<p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">{item.source}</p>
+																</div>
+															</div>
+															<a
+																href={item.url}
+																target="_blank"
+																rel="noreferrer"
+																data-external
+																class="apple-visit-button inline-flex shrink-0 items-center rounded-xl border border-zinc-200/70 bg-white/56 px-2.5 py-1.5 text-xs font-medium text-zinc-700 no-underline backdrop-blur-sm dark:border-zinc-700/75 dark:bg-zinc-950/36 dark:text-zinc-200"
+															>
+																<span class="apple-visit-label">
+																	<span>Read</span>
+																	<span class="apple-visit-emoji" aria-hidden="true">↗</span>
+																</span>
+															</a>
+														</div>
+
+														{item.description && (
+															<p class="friends-desc-clamp mt-4 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{item.description}</p>
+														)}
+
+														{tags.length > 0 && (
+															<div class="mt-4 flex flex-wrap gap-1.5">
+																{visibleTags.map((tag) => (
+																	<span class="inline-flex items-center rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+																		{tag}
+																	</span>
+																))}
+															</div>
+														)}
+													</article>
+												);
+											})
+										}
+									</div>
+								))
+							}
+						</div>
+					</div>
+				) : (
+					<p class="mt-4 rounded-2xl border border-dashed border-zinc-200 bg-white/80 px-5 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-400">
+						No articles collected yet.
+					</p>
+				)}
+			</section>
+
+			<section class="section-enter section-enter-delay-1 mt-14">
 				<div class="flex items-center justify-between gap-4">
 					<h2 class="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
 						<span class="h-px w-6 bg-gradient-to-r from-[rgb(180,126,36)] to-transparent dark:from-[rgb(226,190,110)]"></span>
@@ -191,7 +330,7 @@ const projectLinks = links.filter((item) => item.kind === 'project');
 				</div>
 			</section>
 
-			<section class="section-enter section-enter-delay-1 mt-14">
+			<section class="section-enter section-enter-delay-2 mt-14">
 				<div class="mb-4">
 					<h2 class="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
 						<span class="h-px w-6 bg-gradient-to-r from-[rgb(180,126,36)] to-transparent dark:from-[rgb(226,190,110)]"></span>
@@ -264,15 +403,16 @@ const projectLinks = links.filter((item) => item.kind === 'project');
 					}
 				</div>
 			</section>
+
 		</main>
 		<Footer />
 		<script>
-			function initFriends() {
-				const prevButton = document.querySelector<HTMLButtonElement>('[data-friends-prev]');
-				const nextButton = document.querySelector<HTMLButtonElement>('[data-friends-next]');
-				const status = document.querySelector<HTMLElement>('[data-friends-pagination-status]');
-				const grid = document.querySelector<HTMLElement>('[data-friends-grid]');
-				const storePages = Array.from(document.querySelectorAll('[data-friends-store-page]'));
+			function initPaginator(prefix: 'friends' | 'blog') {
+				const prevButton = document.querySelector<HTMLButtonElement>(`[data-${prefix}-prev]`);
+				const nextButton = document.querySelector<HTMLButtonElement>(`[data-${prefix}-next]`);
+				const status = document.querySelector<HTMLElement>(`[data-${prefix}-pagination-status]`);
+				const grid = document.querySelector<HTMLElement>(`[data-${prefix}-grid]`);
+				const storePages = Array.from(document.querySelectorAll(`[data-${prefix}-store-page]`));
 				if (!prevButton || !nextButton || !status || !grid || !storePages.length) return;
 
 				let currentPage = 0;
@@ -344,11 +484,16 @@ const projectLinks = links.filter((item) => item.kind === 'project');
 				syncButtons();
 			}
 
+			function initPaginators() {
+				initPaginator('friends');
+				initPaginator('blog');
+			}
+
 			// Initialize on page load 页面加载时初始化
-			initFriends();
+			initPaginators();
 
 			// Re-initialize on View Transitions View Transitions 时重新初始化
-			document.addEventListener('astro:page-load', initFriends);
+			document.addEventListener('astro:page-load', initPaginators);
 		</script>
 		<style>
 			.friends-pager {

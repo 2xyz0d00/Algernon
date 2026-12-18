@@ -83,6 +83,7 @@ export async function checkBuiltSite(directory, posts, site = 'https://danarnoux
 			for (const attribute of ['href', 'src', 'poster']) {
 				const raw = node.attrs[attribute];
 				if (!raw) continue;
+				if (attribute === 'href' && node.attrs['data-external'] !== undefined) continue;
 				try {
 					const target = localTarget(raw, pageUrl, site);
 					if (!target) continue;
