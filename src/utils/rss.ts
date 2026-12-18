@@ -39,10 +39,11 @@ export async function generateRssFeed({ posts, title, description, site, languag
 		})
 	);
 
+	const siteWithBase = new URL(import.meta.env.BASE_URL, site);
 	return rss({
 		title,
 		description,
-		site,
+		site: siteWithBase,
 		items,
 		customData: language ? `<language>${language}</language>` : '',
 	});

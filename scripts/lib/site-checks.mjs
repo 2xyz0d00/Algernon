@@ -62,13 +62,22 @@ export function localTarget(raw, pageUrl, site) {
 	if (!raw || raw === '#' || /^(?:mailto:|tel:|data:|blob:)/i.test(raw)) return null;
 	const url = new URL(raw, pageUrl);
 	if (!['http:', 'https:'].includes(url.protocol)) throw new Error(`unsupported link protocol: ${raw}`);
-	if (url.origin !== new URL(site).origin) return null;
-	const pathname = decodeURIComponent(url.pathname);
+	const siteUrl = new URL(site);
+	if (url.origin !== siteUrl.origin) return null;
+	const siteBase = siteUrl.pathname.replace(/\/+$/, '');
+	let pathname = decodeURIComponent(url.pathname);
+	if (siteBase) {
+		if (pathname !== siteBase && !pathname.startsWith(`${siteBase}/`)) return null;
+		pathname = pathname.slice(siteBase.length) || '/';
+	}
 	const path = pathname.endsWith('/') ? `${pathname}index.html` : extname(pathname) ? pathname : `${pathname}/index.html`;
 	return { path: path.replace(/^\//, ''), fragment: decodeURIComponent(url.hash.slice(1)) };
 }
 
 export async function checkBuiltSite(directory, posts, site = 'https://danarnoux.com') {
+	const siteUrl = new URL(site);
+	const siteBase = siteUrl.pathname.replace(/\/+$/, '');
+	const siteRoot = `${siteUrl.origin}${siteBase}/`;
 	const files = await filesUnder(directory);
 	const names = new Set(files.map((file) => relative(directory, file).split(sep).join('/')));
 	const pages = new Map();
@@ -78,7 +87,7 @@ export async function checkBuiltSite(directory, posts, site = 'https://danarnoux
 	const errors = [];
 	let links = 0;
 	for (const [path, page] of pages) {
-		const pageUrl = new URL(path.replace(/index\.html$/, ''), `${site}/`);
+		const pageUrl = new URL(path.replace(/index\.html$/, ''), siteRoot);
 		for (const node of page.nodes) {
 			for (const attribute of ['href', 'src', 'poster']) {
 				const raw = node.attrs[attribute];
@@ -110,7 +119,7 @@ export async function checkBuiltSite(directory, posts, site = 'https://danarnoux
 		const translations = published.filter((other) => (other.data.group ?? other.id.replace(/-(cn|en)$/, '')) === group);
 		if (translations.length > 1) for (const other of translations) {
 			const alternateLang = (other.data.lang ?? other.id.match(/-(cn|en)$/)?.[1]) === 'cn' ? 'zh-CN' : 'en';
-			const href = new URL(`/blog/${other.id}/`, site).href;
+			const href = new URL(`${siteBase}/blog/${other.id}/`, siteUrl.origin).href;
 			if (!page.nodes.some((node) => node.tag === 'link' && node.attrs.rel === 'alternate' && node.attrs.hreflang === alternateLang && node.attrs.href === href)) errors.push(`${post.id}: missing alternate ${alternateLang}`);
 		}
 	}

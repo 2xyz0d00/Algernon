@@ -13,11 +13,12 @@ import type { APIRoute } from 'astro';
  * /admin 只是原作者后台的空壳，本站所有接口都是 403，不让它进索引。
  */
 export const GET: APIRoute = ({ site }) => {
-	const base = site ?? new URL('http://localhost:4321');
+	const siteBase = site ?? new URL('http://localhost:4321');
+	const base = new URL(import.meta.env.BASE_URL, siteBase);
 	const body = [
 		'User-agent: *',
 		'Allow: /',
-		'Disallow: /admin',
+		`Disallow: ${import.meta.env.BASE_URL}admin`,
 		'',
 		`Sitemap: ${new URL('sitemap-index.xml', base).href}`,
 		'',

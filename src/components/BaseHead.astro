@@ -413,8 +413,9 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 		initCursor();
 	})();
 </script>
-<script is:inline>
+<script is:inline define:vars={{ BASE }}>
 	(() => {
+		const SITE_BASE = BASE;
 		/*
 		 * Polish-layer interactions shared by every page:
 		 * 1. scroll-triggered reveal for [data-reveal] elements
@@ -482,6 +483,7 @@ const cfWebAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN;
 			const NAV_ORDER = { '': 0, blog: 1, tags: 2, links: 3, about: 4 };
 			const segmentFor = (url) => {
 				const parts = url.pathname.split('/').filter(Boolean).filter((p) => p !== 'DansBlog');
+				if (SITE_BASE !== '/' && parts[0] === SITE_BASE.split('/').filter(Boolean)[0]) parts.shift();
 				return parts[0] || '';
 			};
 

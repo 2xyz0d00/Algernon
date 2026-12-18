@@ -80,7 +80,14 @@ function remarkGitHubAlertFallback() {
 	};
 }
 
-const runtimeBase = '/';
+/*
+ * Deployment base path. Cloudflare serves from the root, while GitHub Pages
+ * project sites live at /<repo>/. Accept "/", "/repo", "repo" and normalize to a
+ * leading and trailing slash. 部署基础路径：默认根路径，GitHub Pages 项目站可传 /仓库名/。
+ */
+const rawBase = (process.env.BASE_PATH?.trim() || '/').replace(/^\/+|\/+$/g, '');
+// Astro appends the trailing slash to BASE_URL itself; keep config base without one.
+const runtimeBase = rawBase ? `/${rawBase}` : '/';
 
 /*
  * Canonical origin for the whole site. Every absolute URL depends on it:
@@ -149,10 +156,10 @@ export default defineConfig({
 		mdx(),
 		sitemap({
 			filter: (page) => {
-				if (page === 'https://danarnoux.com/admin/' || page === 'https://danarnoux.com/important/') {
-					return false;
-				}
-				return !/^https:\/\/danarnoux\.com\/blog\/page\/\d+\/$/.test(page);
+				const siteBase = `${runtimeSite}${runtimeBase === '/' ? '/' : `${runtimeBase}/`}`;
+				const relative = page.startsWith(siteBase) ? page.slice(siteBase.length) : page;
+				if (relative === 'admin/' || relative === 'important/') return false;
+				return !/^blog\/page\/\d+\/$/.test(relative);
 			},
 		}),
 	],

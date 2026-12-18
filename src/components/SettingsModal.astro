@@ -33,7 +33,7 @@
 			<span class="inline-flex rounded-full bg-gradient-to-br from-[rgb(226,190,110)] to-[rgb(180,126,36)] p-[3px] shadow-[0_10px_28px_rgba(180,126,36,0.28)]">
 				<img
 					id="settings-avatar"
-					src="/image/Algernon.jpg"
+					src={`${import.meta.env.BASE_URL}image/Algernon.jpg`}
 					alt="User avatar"
 					class="h-20 w-20 rounded-full border-2 border-white object-cover dark:border-zinc-900"
 				/>
@@ -49,7 +49,7 @@
 		<div class="space-y-4">
 			<a
 				id="settings-admin-link"
-				href="/admin/"
+				href={`${import.meta.env.BASE_URL}admin/`}
 				style="display: none"
 				class="flex items-center gap-2 rounded-xl border border-zinc-200 p-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
 			>
@@ -120,7 +120,7 @@
 		const saveButton = document.getElementById('settings-save') as HTMLButtonElement | null;
 		const resetButton = document.getElementById('settings-reset') as HTMLButtonElement | null;
 		const status = document.getElementById('settings-status');
-		const fallbackAvatar = '/image/Algernon.jpg';
+		const fallbackAvatar = `${import.meta.env.BASE_URL}image/Algernon.jpg`;
 		let currentAvatar = '';
 		let currentUsername = '';
 		let currentLogin = '';
