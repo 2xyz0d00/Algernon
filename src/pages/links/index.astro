@@ -112,10 +112,7 @@ const blogPagesFilled: BlogPageItem[][] = blogPages.map((items, pageIndex) => {
 											pageItems.map((item) => {
 												if ('__placeholder' in item) {
 													return (
-														<article
-															class="min-h-[210px] rounded-2xl border border-zinc-200 bg-white/90 p-5 opacity-0 pointer-events-none shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80"
-															aria-hidden="true"
-														/>
+														<article class="hidden" aria-hidden="true" />
 													);
 												}
 
@@ -232,10 +229,7 @@ const blogPagesFilled: BlogPageItem[][] = blogPages.map((items, pageIndex) => {
 										pageItems.map((item) => {
 											if ('__placeholder' in item) {
 												return (
-													<article
-														class="min-h-[210px] rounded-2xl border border-zinc-200 bg-white/90 p-5 opacity-0 pointer-events-none shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80"
-														aria-hidden="true"
-													/>
+													<article class="hidden" aria-hidden="true" />
 												);
 											}
 
